@@ -7,6 +7,19 @@ import { PublicPages } from './pages/PublicPages';
 import { MemberPortal } from './pages/MemberPortal';
 import { AdminPortal } from './pages/AdminPortal';
 
+// GitHub Pages hosts this project under /-GOTHG-Community/. Keep app routes
+// relative to the app while adding the deployment prefix only to browser URLs.
+const APP_BASE = import.meta.env.BASE_URL.replace(/\\/$/, '');
+const readAppPath = () => {
+  const pathname = window.location.pathname || '/';
+  if (APP_BASE && pathname.startsWith(`${APP_BASE}/`)) {
+    return pathname.slice(APP_BASE.length) || '/';
+  }
+  if (APP_BASE && pathname === APP_BASE) return '/';
+  return pathname;
+};
+const toBrowserPath = (appPath: string) => `${APP_BASE}${appPath === '/' ? '/' : appPath}`;
+
 const ROUTE_TITLES: Record<string, string> = {
   '/': `${ORG_INFO.operatingName} | ${ORG_INFO.platformName}`,
   '/about': `About & Organizational Profile | ${ORG_INFO.legalName}`,
@@ -34,7 +47,7 @@ const ROUTE_TITLES: Record<string, string> = {
 };
 
 export default function App() {
-  const [path, setPath] = useState<string>(() => window.location.pathname || '/');
+  const [path, setPath] = useState<string>(() => readAppPath());
   const [user, setUser] = useState<AuthUserSummary | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [portalMode, setPortalMode] = useState<'member' | 'admin'>('member');
@@ -51,7 +64,7 @@ export default function App() {
 
   useEffect(() => {
     refreshUser();
-    const onPopState = () => setPath(window.location.pathname || '/');
+    const onPopState = () => setPath(readAppPath());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -63,7 +76,7 @@ export default function App() {
 
   const navigate = (nextPath: string) => {
     if (nextPath !== path) {
-      window.history.pushState({}, '', nextPath);
+      window.history.pushState({}, '', toBrowserPath(nextPath));
       setPath(nextPath);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
