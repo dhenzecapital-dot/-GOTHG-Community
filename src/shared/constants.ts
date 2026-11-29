@@ -1,3 +1,8 @@
+const ASSET_BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+
 export const ORG_INFO = {
   legalName: 'GOTHG Church Incorporated',
   operatingName: 'Grace of the Holy Garden Community',
@@ -21,8 +26,8 @@ export const ORG_INFO = {
     'To become a God-centered, innovative, and compassionate community that promotes faith, unity, human dignity, sustainable growth, and a peaceful and prosperous society.',
   regulatoryNote:
     'Company Reg. No. CN201503453 is reproduced as supplied. The Securities and Exchange Commission of the Philippines (SEC) is a regulatory authority and is not represented as an owner, partner, or endorser.',
-  // Prefix public assets with Vite's deployment base so the emblem works on GitHub Pages subpaths.
-  emblemPath: `${import.meta.env.BASE_URL}assets/aistudio/Gold_Dove_Emblem_b4d720b2.png`,
+  // Prefix public assets with Vite's deployment base so the emblem works on both root and subpath hosts.
+  emblemPath: `${ASSET_BASE_URL}assets/aistudio/Gold_Dove_Emblem_b4d720b2.png`,
 } as const;
 
 export const CORE_VALUES = [

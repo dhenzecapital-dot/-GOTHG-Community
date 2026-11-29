@@ -4,11 +4,16 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  // Use '/-GOTHG-Community/' for GitHub Pages builds, and '/' for local/Express root hosting.
+  const base =
+    process.env.VITE_BASE_PATH ||
+    (command === 'build' && process.env.GITHUB_ACTIONS === 'true'
+      ? '/-GOTHG-Community/'
+      : '/');
+
   return {
-    // Repository project page URL: https://dhenzecapital-dot.github.io/-GOTHG-Community/
-    // Vite uses this prefix for built JS/CSS and public assets.
-    base: '/-GOTHG-Community/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
