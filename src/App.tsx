@@ -9,7 +9,7 @@ import { AdminPortal } from './pages/AdminPortal';
 
 // GitHub Pages hosts this project under /-GOTHG-Community/. Keep app routes
 // relative to the app while adding the deployment prefix only to browser URLs.
-const APP_BASE = import.meta.env.BASE_URL.replace(/\\/$/, '');
+const APP_BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const readAppPath = () => {
   const pathname = window.location.pathname || '/';
   if (APP_BASE && pathname.startsWith(`${APP_BASE}/`)) {
