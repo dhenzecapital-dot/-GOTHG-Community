@@ -1,0 +1,43 @@
+let memoryToken: string | null = null;
+
+export function setAuthToken(token: string | null): void {
+  memoryToken = token;
+}
+
+export function getAuthToken(): string | null {
+  return memoryToken;
+}
+
+export async function apiFetch<T = unknown>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'X-Requested-With': 'GOTHG-SPA',
+    ...(options.headers as Record<string, string> | undefined),
+  };
+
+  if (memoryToken) {
+    headers.Authorization = `Bearer ${memoryToken}`;
+  }
+
+  const res = await fetch(path, {
+    ...options,
+    headers,
+    credentials: 'include',
+  });
+
+  const contentType = res.headers.get('content-type') || '';
+  const data = contentType.includes('application/json') ? await res.json() : await res.text();
+
+  if (!res.ok) {
+    const errMsg =
+      typeof data === 'object' && data !== null && 'error' in data
+        ? String((data as { error: string }).error)
+        : `Request failed with status ${res.status}`;
+    throw new Error(errMsg);
+  }
+
+  return data as T;
+}

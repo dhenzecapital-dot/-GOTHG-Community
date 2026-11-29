@@ -1,0 +1,1014 @@
+# GOOGLE AI STUDIO — MASTER DEVELOPMENT COMMAND
+## GOTHG INTEGRATED DIGITAL COMMUNITY PLATFORM
+### Global Rebranding, Application Realignment, AI Integration & Premium Visual Enhancement
+
+**IMPLEMENTATION MODE: EXISTING PROJECT REVISION — NON-DESTRUCTIVE — FULL PLATFORM INTEGRATION**
+
+You are acting as a senior enterprise software architect, full-stack developer, AI systems engineer, cybersecurity specialist, UI/UX designer, and digital transformation consultant.
+
+Your task is to inspect, revise, enhance, and integrate the existing web application into a unified digital platform exclusively for:
+
+**GOTHG Church Incorporated**  
+**DBA:** Grace of the Holy Garden Community  
+**Registration No.:** CN201503453
+
+Official identity:
+
+- Faith • Community • Innovation
+- Building a Better Tomorrow Together
+- A Church for a Greater Purpose
+
+The final application must represent GOTHG Church Incorporated and Grace of the Holy Garden Community exclusively.
+
+This is a complete organizational rebranding and strategic realignment of the existing application. It is not permission to delete, replace, or rebuild the existing platform from scratch without authorization.
+
+---
+
+# PART 1 — MANDATORY GLOBAL ORGANIZATIONAL REBRANDING
+
+## 1.1 Official Organization Identity
+
+Use the following identity consistently throughout the entire application:
+
+**Legal Entity:** GOTHG Church Incorporated
+
+**DBA:** Grace of the Holy Garden Community
+
+**Registration Number:** CN201503453
+
+**Integrated Platform Name:** GOTHG Integrated Digital Community Platform
+
+**AI Initiative:** GOTHG AI Innovation Network
+
+**Tagline:** Faith • Community • Innovation
+
+**Brand Statement:** Building a Better Tomorrow Together
+
+Use the exact legal entity name supplied above. Do not revert to the previous company name.
+
+## 1.2 Complete Removal of Previous Company Identities
+
+Search the entire project and remove every reference to:
+
+- OPHIREUM MULTIMEDIA PRODUCTION
+- OPHIREUM NETWORK
+- OPHIREUM AI INNOVATION NETWORK
+
+These names must not appear anywhere in the final application.
+
+Search and revise:
+
+- Frontend components
+- Backend services
+- Source code
+- Navigation menus
+- Website headers and footers
+- Page titles and metadata
+- Logos and branding assets
+- Dashboard labels
+- Application modules
+- Admin portals
+- Member portals
+- Client portals
+- Database records and configuration
+- API responses
+- Email templates
+- Notifications
+- Generated documents
+- Reports and invoices
+- Documentation
+- Development roadmaps
+- Environment configuration
+- Source code comments
+- Obsolete branding files
+
+Do not merely hide these names using CSS or remove them from visible pages.
+
+Correct the actual source code, configuration, stored content, and branding references.
+
+For historical audit records that must legally or operationally remain unchanged, preserve the original immutable record and remove obsolete branding only from current display labels, active configuration, and editable organizational metadata. Document any unavoidable historical occurrences.
+
+Do not leave obsolete company identities in active system branding.
+
+---
+
+# PART 2 — NON-DESTRUCTIVE DEVELOPMENT POLICY
+
+Before implementing changes, inspect the complete existing project.
+
+Identify:
+
+1. Existing frontend framework and architecture
+2. Backend services and API structure
+3. Database schema and existing records
+4. Authentication and authorization
+5. Existing user accounts and permissions
+6. Existing portals and dashboards
+7. Existing payment and notification systems
+8. Existing AI integrations
+9. Existing deployment configuration
+10. Existing assets, logos, images, and animations
+
+Create a development inventory before making modifications.
+
+## Mandatory preservation rules
+
+Retain all existing authorized functionality, including:
+
+- Existing website and navigation
+- Existing application pages
+- Existing services and business logic
+- Existing authentication
+- Existing user accounts
+- Existing MFA and RBAC
+- Existing database records
+- Existing APIs and integrations
+- Existing payment functionality
+- Existing administrative portals
+- Existing client and member portals
+- Existing email notification systems
+- Existing deployment history
+- Existing source-code repository
+
+Do not delete user records.
+
+Do not reset the database.
+
+Do not replace the entire project with a new static website.
+
+Do not introduce duplicate applications where existing functionality can be extended.
+
+Use additive integration and modular development.
+
+Create safe, reversible database migrations where necessary.
+
+Before any database modification, create an appropriate backup or establish a verified recovery procedure.
+
+Maintain compatibility with existing APIs unless a documented and approved migration is required.
+
+If a feature is incomplete, improve it without destroying the existing implementation.
+
+---
+
+# PART 3 — OFFICIAL BRANDING AND VISUAL IDENTITY
+
+## 3.1 Official Logo
+
+Use the final official GOTHG circular logo supplied in the project.
+
+The logo contains:
+
+- Cross and radiant light
+- Dove carrying an olive branch
+- Church and community symbolism
+- Green foliage
+- Circular green and gold emblem
+- Official GOTHG identity
+
+Use the supplied final logo as the authoritative brand asset.
+
+Do not redraw, distort, stretch, recolor, or replace the logo with an unrelated AI-generated emblem.
+
+Use the appropriate supplied logo variation for:
+
+- Website header
+- Application favicon
+- Member portal
+- Administrative dashboard
+- Login and registration pages
+- Email templates
+- Reports and generated documents
+- Mobile application interface
+- Dark backgrounds
+
+Preserve the original proportions and visual integrity of the logo.
+
+## 3.2 Official Color Palette
+
+Retain the exact established GOTHG colors.
+
+| Color | HEX | Application |
+|---|---|---|
+| Garden Green | #0B6B2B | Primary identity, headings, major buttons |
+| Leaf Green | #43B649 | Highlights, accents, sustainability |
+| Divine Gold | #D4AF37 | Premium accents, borders, light effects |
+| Cream | #F9F5E6 | Main background, cards, content surfaces |
+| Navy Blue | #0C2D58 | Supporting text, formal interfaces, security |
+
+Use a premium and balanced color distribution.
+
+Recommended usage:
+
+- 60% Garden Green and green identity elements
+- 20% Divine Gold accents
+- 15% Cream backgrounds and surfaces
+- 5% Navy Blue supporting elements
+
+Use white or cream typography where appropriate for readability.
+
+Do not introduce the previous company's branding, logo, colors, or visual identity.
+
+## 3.3 Design Direction
+
+Create an advanced, premium, futuristic, and elegant digital experience.
+
+The platform should feel like a combination of:
+
+- Enterprise technology platform
+- Premium digital sanctuary
+- Advanced AI ecosystem
+- Modern blockchain-inspired interface
+- Sustainable community development environment
+- Luxury institutional website
+
+Use sophisticated visual treatments:
+
+- Premium glassmorphism
+- Subtle metallic gold borders
+- Elegant green gradients
+- Advanced digital light effects
+- Fine geometric patterns
+- Modern data visualization
+- Refined animated elements
+- Sophisticated typography
+- Premium spacing and layout
+- Clean and responsive enterprise interfaces
+
+Avoid excessive neon, cluttered dashboards, cheap-looking gradients, or overly decorative elements.
+
+The result must remain elegant, trustworthy, professional, and appropriate for a faith-based community organization.
+
+---
+
+# PART 4 — ULTRA-REALISTIC VISUAL ASSET GENERATION
+
+## 4.1 Generate Realistic Images for Every Application Page
+
+Enhance all existing application pages with high-quality, photorealistic imagery.
+
+Use Google AI Studio's available image-generation capabilities or approved image-generation integrations.
+
+Do not use generic cartoon illustrations as the primary visual content.
+
+Generate realistic images appropriate to each page and organizational division.
+
+Images should resemble professional architectural photography, cinematic documentary photography, premium institutional photography, and realistic technology visualization.
+
+## 4.2 Image Categories
+
+Generate and integrate realistic images for:
+
+### Faith and Worship
+
+- Modern church architecture
+- Peaceful sanctuary interiors
+- Natural sunlight entering a church
+- Realistic worship environments
+- Prayer and fellowship
+- Community gathering spaces
+- Peaceful gardens surrounding the church
+
+### Community Outreach
+
+- Volunteers assisting families
+- Community service activities
+- Relief distribution
+- Community gatherings
+- Livelihood programs
+- Realistic community development environments
+
+### Education and Training
+
+- Modern learning centers
+- Students using computers
+- AI education laboratories
+- Digital skills workshops
+- Community training sessions
+- Professional educational environments
+
+### Social Services and Wellness
+
+- Community wellness facilities
+- Elderly care environments
+- Family support programs
+- Counseling and wellness spaces
+- Professional healthcare-related environments
+
+Do not imply that the organization operates licensed medical facilities unless such facilities are confirmed.
+
+### Media and Communications
+
+- Professional media studios
+- Digital broadcasting environments
+- Realistic production equipment
+- Community storytelling
+- Modern communication facilities
+
+### Sustainable Development
+
+- Sustainable agriculture
+- Greenhouses
+- Solar-powered facilities
+- Environmental conservation
+- Community gardens
+- Sustainable community architecture
+- Renewable energy environments
+
+### AI Innovation Network
+
+- Advanced AI research laboratories
+- Realistic AI workstation environments
+- Modern enterprise technology infrastructure
+- AI-assisted education
+- Responsible AI development
+- Human-AI collaboration
+- Digital community service systems
+
+## 4.3 Image Quality Requirements
+
+All generated images must be:
+
+- Ultra-realistic
+- High resolution
+- Professionally composed
+- Consistent with the GOTHG visual identity
+- Suitable for premium website presentation
+- Appropriate for the subject and page
+- Optimized for desktop and mobile
+- Free from distorted text and malformed logos
+
+Do not place AI-generated text inside images unless it is necessary and can be rendered accurately.
+
+Use actual HTML text for titles, captions, buttons, and labels.
+
+Generate separate images for different page contexts. Do not reuse one generic image across the entire website.
+
+Use responsive image loading, optimized formats, appropriate cropping, and lazy loading where suitable.
+
+---
+
+# PART 5 — ADVANCED ANIMATIONS AND SPIRITUAL VISUAL EXPERIENCE
+
+Create elegant animated backgrounds and atmospheric effects that reflect the organization's Christian identity.
+
+## 5.1 Moving Spiritual Elements
+
+Introduce subtle, realistic, and graceful animations such as:
+
+- Dove silhouettes gliding slowly across the background
+- Gentle golden particles floating through the interface
+- Soft rays of light moving through the environment
+- Delicate glowing stars
+- Floating leaves and botanical elements
+- Subtle luminous circles
+- Elegant spiritual light effects
+- Slow-moving abstract angelic silhouettes
+- Peaceful atmospheric particles
+
+The animations should create a sense of peace, hope, faith, and divine inspiration.
+
+## 5.2 Animation Behavior
+
+Animations must be:
+
+- Smooth and continuous
+- Subtle rather than distracting
+- Lightweight
+- Responsive
+- Consistent with the brand
+- Optimized for performance
+
+Use CSS, SVG, Canvas, or the existing animation framework where appropriate.
+
+Do not use excessive animation that interferes with reading or navigation.
+
+Do not create frightening, supernatural, or exaggerated imagery.
+
+If angelic figures are used, portray them as tasteful, luminous, peaceful, symbolic visual elements rather than distracting fantasy characters.
+
+Use a reduced-motion mode for users who prefer minimal animation.
+
+Maintain accessibility, readability, and sufficient contrast.
+
+---
+
+# PART 6 — GOTHG INTEGRATED DIGITAL COMMUNITY PLATFORM
+
+Organize the existing application under the official platform identity:
+
+**GOTHG Integrated Digital Community Platform**
+
+The platform must integrate public-facing pages, member services, ministry operations, community programs, administrative functions, and AI-supported workflows.
+
+## 6.1 Public Website
+
+Maintain and improve the existing public website.
+
+Create or enhance the following pages:
+
+- Home
+- About GOTHG
+- Organizational Profile
+- Mission and Vision
+- Core Values
+- Six Program Divisions
+- Community Programs
+- Events and Activities
+- Community Impact
+- Education and Training
+- AI Innovation Network
+- Sustainable Development
+- Funding and Strategic Partnerships
+- Contact
+- Give and Donations
+- Member Portal
+
+Use realistic photography, premium layouts, elegant transitions, and clear calls to action.
+
+## 6.2 Member Portal
+
+Preserve existing authentication and member functionality.
+
+Enhance the portal to support:
+
+- Member registration
+- Email verification
+- Secure login
+- Password recovery
+- Member profile
+- Ministry participation
+- Events and activities
+- Volunteer registration
+- Community programs
+- Learning resources
+- Donation history
+- Notifications
+- Member engagement records
+
+All member data must remain protected by appropriate access controls.
+
+## 6.3 Administrative Portal
+
+Provide an authorized administrative dashboard for:
+
+- Organizational overview
+- Member management
+- Volunteer management
+- Program management
+- Event management
+- Education and training
+- Community outreach
+- Donation records
+- Financial reporting
+- Content management
+- AI agent management
+- System configuration
+- Security monitoring
+- Audit logs
+- Impact reporting
+
+Maintain server-authoritative permissions and existing security controls.
+
+---
+
+# PART 7 — SIX INTEGRATED PROGRAM DIVISIONS
+
+Align all application modules with the following organizational divisions.
+
+## Division 1: Faith and Worship Ministry Center
+
+Support:
+
+- Worship and fellowship
+- Bible study and discipleship
+- Prayer and pastoral care
+- Christian education
+- Ministry administration
+- Church events
+- Spiritual formation resources
+
+## Division 2: Community Outreach and Development Center
+
+Support:
+
+- Community program management
+- Volunteer coordination
+- Charity and relief operations
+- Livelihood development
+- Community needs assessment
+- Beneficiary and program records
+- Community capacity-building
+
+## Division 3: Education and Training Center
+
+Support:
+
+- Christian education
+- Leadership development
+- Digital literacy
+- AI education
+- Skills training
+- Scholarship initiatives
+- Learning management
+- Training certificates
+- Educational resources
+
+## Division 4: Social Services, Health and Wellness Center
+
+Support:
+
+- Health education
+- Wellness programs
+- Family support
+- Elderly care initiatives
+- Community counseling information
+- Community care coordination
+- Service navigation
+
+Sensitive health information must be protected.
+
+Professional and regulated activities must be performed only by qualified and authorized personnel.
+
+## Division 5: Media, Communications and Social Impact Center
+
+Support:
+
+- Faith-based media
+- Digital communications
+- Social media content
+- Community information
+- Broadcasting
+- Educational media
+- Community storytelling
+- Social impact campaigns
+
+## Division 6: Sustainable Development Center
+
+Support:
+
+- Environmental stewardship
+- Sustainable agriculture
+- Green initiatives
+- Community enterprise
+- Disaster preparedness
+- Sustainable livelihood programs
+- Environmental impact reporting
+
+Each division must have its own module, dashboard, relevant workflows, and appropriate permissions.
+
+---
+
+# PART 8 — GOTHG AI INNOVATION NETWORK
+
+Establish the proposed AI Innovation Network as a technology-supporting initiative of GOTHG Church Incorporated.
+
+The AI Innovation Network must support all six program divisions.
+
+It must not be presented as a separate technology company.
+
+## 8.1 AI Innovation Modules
+
+Develop the following integrated modules:
+
+### AI Business and Community Enablement Center
+
+Support community enterprise, organizational digital transformation, readiness assessments, and practical AI implementation.
+
+### AI Research and Innovation Laboratory
+
+Support research planning, proposal management, research documentation, experiments, and evaluation.
+
+### GOTHG AI Academy
+
+Support AI education, digital literacy, training programs, learning resources, and skills development.
+
+### Intelligent AI Workforce Center
+
+Support orchestration of specialized AI agents, approved tool integrations, workflow automation, and human oversight.
+
+### AI Community and Social Development Center
+
+Support community needs assessment, volunteer coordination, outreach planning, program implementation, and social impact evaluation.
+
+### Responsible AI and Cybersecurity Center
+
+Support AI governance, privacy controls, security monitoring, risk assessment, system auditing, and responsible AI policies.
+
+---
+
+# PART 9 — PROPOSED 18-SPECIALIZED-AGENT WORKFORCE
+
+Integrate the proposed 18-agent workforce into the existing application.
+
+Use the following agent structure.
+
+1. Funding Intelligence Agent
+2. Eligibility Analysis Agent
+3. Grant Proposal Assistant
+4. Research Assistant Agent
+5. Research Evaluation Agent
+6. Business and Community Assessment Agent
+7. AI Solutions Consultant
+8. AI Academy Tutor
+9. Assessment Assistant
+10. Partnership Coordinator
+11. Community Program Assistant
+12. Impact Evaluation Agent
+13. Budget Analysis Agent
+14. Compliance Assistance Agent
+15. Responsible AI Auditor
+16. Document Intelligence Agent
+17. Executive Reporting Agent
+18. Program Coordination Agent
+
+Each agent must have:
+
+- Defined purpose
+- Specific permissions
+- Approved tools
+- Input and output validation
+- Defined operational boundaries
+- Logging and monitoring
+- Human approval requirements
+- Error handling
+- Evaluation procedures
+
+Do not create agents that merely display static descriptions.
+
+Implement functional agent workflows wherever supported by the existing application and available AI APIs.
+
+## 9.1 AI Orchestrator
+
+Create or enhance a central AI Orchestrator.
+
+The Orchestrator shall:
+
+- Receive authorized requests
+- Identify the appropriate agent
+- Route tasks to approved agents
+- Validate permissions
+- Coordinate task execution
+- Track task progress
+- Record execution evidence
+- Return structured results
+- Escalate tasks requiring human approval
+
+## 9.2 Human Authorization
+
+AI agents must not independently:
+
+- Approve grants
+- Authorize financial disbursements
+- Make legally binding commitments
+- Determine beneficiary eligibility without authorized review
+- Change security permissions
+- Access unauthorized personal information
+- Execute regulated activities
+- Publish sensitive organizational information
+
+Require human authorization for consequential actions.
+
+---
+
+# PART 10 — FUNDING AND STRATEGIC PARTNERSHIPS CENTER
+
+Develop an integrated Funding and Strategic Partnerships Center.
+
+The module shall support:
+
+- Funding opportunity discovery
+- Grant and program research
+- Eligibility assessment
+- Partner verification
+- Proposal preparation
+- Budget development
+- Program matching
+- Application management
+- Partnership documentation
+- Submission tracking
+- Implementation monitoring
+- Financial reporting
+- Impact reporting
+- Partnership closure
+
+Use the following workflow:
+
+1. Discover funding opportunities
+2. Verify partner legitimacy and requirements
+3. Assess organizational eligibility
+4. Match opportunities with approved programs
+5. Prepare proposals and budgets
+6. Obtain authorized internal approval
+7. Submit applications through approved channels
+8. Track responses and decisions
+9. Implement approved programs
+10. Monitor results and expenditure
+11. Prepare reports
+12. Close and evaluate the partnership
+
+Clearly distinguish between:
+
+- Prospective funding
+- Submitted applications
+- Approved funding
+- Received funds
+- Completed projects
+
+Do not fabricate grants, funding approvals, partnerships, or financial commitments.
+
+---
+
+# PART 11 — OPENAI AND TECHNOLOGY PARTNERSHIP ALIGNMENT
+
+Align the platform's AI development with the organization's proposed interest in appropriate OpenAI partnership and technology enablement opportunities.
+
+The system may support:
+
+- AI solution development
+- AI agent integration
+- AI education and digital literacy
+- AI-assisted community services
+- AI research and evaluation
+- Responsible AI governance
+- Technical documentation
+- Demonstration environments
+- Community impact measurement
+- Partnership application preparation
+
+Prepare a dedicated partnership workspace containing:
+
+- Organizational profile
+- Project overview
+- Technical architecture
+- AI use cases
+- Development roadmap
+- Responsible AI framework
+- Community impact objectives
+- Demonstration materials
+- Technical documentation
+- Application checklist
+- Partnership correspondence records
+
+Do not claim that GOTHG Church Incorporated is already an OpenAI partner.
+
+Do not represent any stipend, grant, API credits, financial assistance, or monthly support as approved or guaranteed.
+
+Any funding or technical support must remain subject to the applicable program's eligibility, review, and written approval.
+
+---
+
+# PART 12 — TECHNICAL ARCHITECTURE
+
+Maintain the existing technical architecture wherever feasible.
+
+The proposed integrated architecture shall include:
+
+1. Public website and responsive frontend
+2. Member and administrative portals
+3. Application and business logic layer
+4. Authorized API integrations
+5. AI Orchestrator
+6. Specialized AI agents
+7. Approved AI model integrations
+8. Secure database
+9. Document and media storage
+10. Authentication and authorization
+11. Security monitoring
+12. Logging and audit records
+13. Reporting and analytics
+14. Backup and recovery
+15. Deployment and rollback controls
+
+Use modular architecture.
+
+Keep frontend and backend responsibilities separated.
+
+Use secure server-side API calls for AI services.
+
+Never expose API keys, secrets, or private credentials in frontend code.
+
+Preserve existing authentication, MFA, RBAC, and API security.
+
+Use appropriate encryption, input validation, output validation, rate limiting, and monitoring.
+
+Do not introduce unnecessary infrastructure or paid services without documenting the requirement.
+
+---
+
+# PART 13 — DATA PRIVACY, SECURITY AND GOVERNANCE
+
+Implement security and privacy controls appropriate to the organization's operations.
+
+Requirements include:
+
+- Role-based access control
+- Multi-factor authentication where available
+- Secure session management
+- Data minimization
+- Purpose limitation
+- Appropriate consent and authorization
+- Secure document handling
+- Audit logging
+- Backup and recovery
+- Incident response
+- Vendor and third-party review
+- Retention and disposal policies
+- AI output monitoring
+- Human oversight
+
+Align personal information processing with applicable Philippine requirements, including Republic Act No. 10173, the Data Privacy Act of 2012, and its implementing rules and regulations, as applicable.
+
+Do not collect unnecessary personal data.
+
+Do not expose private member, donor, beneficiary, volunteer, or financial information to unauthorized users or AI agents.
+
+---
+
+# PART 14 — DEVELOPMENT ROADMAP
+
+Integrate the proposed 16-week, 12-phase development roadmap into the project management and reporting modules.
+
+The roadmap shall contain:
+
+1. Needs Assessment and Strategic Planning
+2. Community Engagement and Partnership
+3. Program Design and Resource Allocation
+4. Digital Platform Development
+5. Pilot Programs and Testing
+6. Community Rollout and Training
+7. Monitoring and Improvement
+8. Optimization and Partnerships
+9. Impact Assessment and Reporting
+10. Expansion and Growth
+11. Long-Term Sustainability
+12. Legacy and Community Impact
+
+Each phase must support:
+
+- Objectives
+- Tasks
+- Deliverables
+- Assigned team members
+- Responsible AI agents
+- Milestones
+- Status
+- Dependencies
+- Risks
+- Progress reports
+- Approval records
+
+The 16-week schedule is an illustrative planning framework.
+
+Do not represent the roadmap as an approved implementation schedule unless formally authorized.
+
+---
+
+# PART 15 — PREMIUM APPLICATION PAGE DESIGN
+
+Revise the visual experience of all application pages.
+
+Each page must have:
+
+- Clear page hierarchy
+- Premium typography
+- Consistent spacing
+- Elegant cards
+- Realistic imagery
+- Refined navigation
+- Smooth transitions
+- Responsive layouts
+- Accessible controls
+- Appropriate loading states
+- Useful empty states
+- Error handling
+- Clear user feedback
+
+Use the official GOTHG branding throughout.
+
+Create realistic page-specific images rather than generic illustrations.
+
+Use advanced technology-inspired visual elements without compromising readability.
+
+The application must look like a professionally developed enterprise platform, not a simple AI-generated template.
+
+---
+
+# PART 16 — FINAL VERIFICATION AND ACCEPTANCE
+
+After implementation, perform a comprehensive audit.
+
+## Branding Verification
+
+Search the entire project for:
+
+- OPHIREUM MULTIMEDIA PRODUCTION
+- OPHIREUM NETWORK
+- OPHIREUM AI INNOVATION NETWORK
+
+Confirm that obsolete branding has been removed from active source code, configuration, content, and application interfaces.
+
+Verify that all pages display:
+
+**GOTHG Church Incorporated**
+
+**Grace of the Holy Garden Community**
+
+**GOTHG Integrated Digital Community Platform**
+
+**GOTHG AI Innovation Network**
+
+## Functionality Verification
+
+Verify:
+
+- Existing website functionality
+- Authentication
+- Member portal
+- Administrative portal
+- Existing database records
+- API compatibility
+- Existing payment integrations
+- Email notifications
+- AI agent workflows
+- Human authorization
+- Security controls
+- Responsive design
+- Image loading
+- Animation performance
+
+## Quality Assurance
+
+Run:
+
+- Build validation
+- Functional tests
+- Regression tests
+- Security tests
+- Authentication tests
+- Authorization tests
+- Database migration validation
+- API integration tests
+- User acceptance testing
+
+Do not release incomplete or untested functionality into production.
+
+## Final Report
+
+Provide a detailed implementation report containing:
+
+1. Files and modules modified
+2. Branding changes completed
+3. Obsolete references removed
+4. New images generated and integrated
+5. Application pages enhanced
+6. Existing functionality preserved
+7. AI modules implemented
+8. AI agents implemented
+9. Database changes performed
+10. Security improvements
+11. Tests completed
+12. Build status
+13. Remaining issues
+14. Features requiring external API credentials
+15. Features requiring human approval
+16. Deployment readiness
+
+Clearly distinguish between completed functionality, partially implemented functionality, and proposed features.
+
+Do not claim that a feature is functional unless it has been implemented and verified.
+
+---
+
+# FINAL IMPLEMENTATION DIRECTIVE
+
+Implement the changes directly in the existing project.
+
+Do not create a disconnected prototype.
+
+Do not remove existing functionality.
+
+Do not use any previous company identity.
+
+Do not introduce unrelated branding.
+
+Do not fabricate partnerships, funding, or regulatory approvals.
+
+Use the final official GOTHG logo and established brand palette.
+
+Generate and integrate ultra-realistic images throughout the application.
+
+Create a premium, futuristic, elegant, and advanced digital experience with subtle spiritual animations.
+
+Align all application modules, AI agents, workflows, and development plans with the mission, vision, core values, and six integrated program divisions of GOTHG Church Incorporated.
+
+The final result must be a unified, secure, scalable, visually exceptional, and community-centered digital platform.
+
+**GOTHG Church Incorporated**
+
+**Grace of the Holy Garden Community**
+
+*Faith • Community • Innovation*
+
+*Building a Better Tomorrow Together*
+
+**A Church for a Greater Purpose**

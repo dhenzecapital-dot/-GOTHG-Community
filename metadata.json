@@ -1,0 +1,8 @@
+{
+  "name": "Grace of the Holy Garden Community",
+  "description": "Integrated digital ecosystem for GOTHG Church Incorporated (CN201503453) uniting six ministry and community divisions, member and administration portals, financial and partnership stewardship, and an audited AI Innovation Network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
