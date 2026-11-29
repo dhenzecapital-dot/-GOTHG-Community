@@ -8,6 +8,7 @@ export function EmblemImage({
   sizeClass?: string;
   variant?: 'full' | 'compact' | 'monochrome' | 'darkSurface';
 }) {
+  const [imageFailed, setImageFailed] = useState(false);
   const containerClasses =
     variant === 'darkSurface'
       ? 'rounded-full bg-white p-1 ring-1 ring-[#D4AF37]/75 shadow-[0_0_18px_rgba(212,175,55,0.25)]'
@@ -16,13 +17,29 @@ export function EmblemImage({
         : 'rounded-full bg-white/95 p-0.5 ring-1 ring-[#D4AF37]/55 shadow-[0_4px_14px_rgba(11,107,43,0.12)]';
 
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center ${containerClasses}`}>
-      <img
-        src={ORG_INFO.emblemPath}
-        alt={`${ORG_INFO.legalName} Official Circular Emblem`}
-        referrerPolicy="no-referrer"
-        className={`${sizeClass} rounded-full object-contain`}
-      />
+    <span
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden ${containerClasses}`}
+      role="img"
+      aria-label={`${ORG_INFO.legalName} official emblem`}
+    >
+      {!imageFailed ? (
+        <img
+          src={ORG_INFO.emblemPath}
+          alt=""
+          referrerPolicy="no-referrer"
+          onError={() => setImageFailed(true)}
+          className={`${sizeClass} rounded-full object-contain`}
+        />
+      ) : (
+        <svg viewBox="0 0 100 100" aria-hidden="true" className={`${sizeClass} rounded-full`}>
+          <circle cx="50" cy="50" r="48" fill="#F9F5E6" stroke="#D4AF37" strokeWidth="3" />
+          <circle cx="50" cy="50" r="41" fill="none" stroke="#0B6B2B" strokeWidth="1.8" />
+          <path d="M25 48 C33 34 42 31 50 38 C58 31 67 34 75 48 C65 45 58 47 50 56 C42 47 35 45 25 48Z" fill="#43B649" />
+          <path d="M50 38 C48 48 47 55 50 63 C53 55 52 48 50 38Z" fill="#D4AF37" />
+          <text x="50" y="72" textAnchor="middle" fontSize="17" fontWeight="700" fontFamily="Georgia, serif" fill="#0C2D58">GOTHG</text>
+          <text x="50" y="81" textAnchor="middle" fontSize="5.5" letterSpacing="0.7" fontFamily="Arial, sans-serif" fill="#0B6B2B">HOLY GARDEN</text>
+        </svg>
+      )}
     </span>
   );
 }
