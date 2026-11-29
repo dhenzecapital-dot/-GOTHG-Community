@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Repository project page URL: https://dhenzecapital-dot.github.io/-GOTHG-Community/
+    // Vite uses this prefix for built JS/CSS and public assets.
+    base: '/-GOTHG-Community/',
     plugins: [
       react(),
       tailwindcss(),
