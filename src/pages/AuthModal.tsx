@@ -44,6 +44,15 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
       .catch(() => {});
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const handleLogin = async (e: FormEvent) => {
@@ -167,18 +176,22 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C2D58]/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C2D58]/65 p-3 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
+      onClick={onClose}
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#FCFBF5]/95 p-6 shadow-2xl backdrop-blur-md">
-        <div className="gold-hairline absolute inset-x-8 top-0 opacity-80" />
-        <div className="flex items-start justify-between gap-4 border-b border-[#D4AF37]/25 pb-4">
-          <div className="flex items-center gap-3">
-            <EmblemImage sizeClass="h-11 w-11" />
-            <div>
-              <h2 id="auth-modal-title" className="font-serif text-xl font-semibold text-[#0B6B2B]">
+      <div
+        className="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#D4AF37]/45 bg-[#FCFBF5]/95 p-4 shadow-2xl backdrop-blur-md sm:p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="gold-hairline absolute inset-x-6 top-0 opacity-80 sm:inset-x-8" />
+        <div className="flex items-start justify-between gap-3 border-b border-[#D4AF37]/25 pb-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <EmblemImage sizeClass="h-10 w-10 sm:h-11 sm:w-11" />
+            <div className="min-w-0">
+              <h2 id="auth-modal-title" className="font-serif text-lg font-semibold leading-snug text-[#0B6B2B] sm:text-xl">
                 {ORG_INFO.platformName}
               </h2>
               <p className="text-xs text-[#0C2D58]/70">
@@ -190,7 +203,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close portal dialog"
-            className="rounded-lg p-1.5 text-[#0C2D58]/60 hover:bg-[#0C2D58]/5 hover:text-[#0C2D58]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#0C2D58]/60 hover:bg-[#0C2D58]/5 hover:text-[#0C2D58]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -441,18 +454,18 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
           <form onSubmit={handleCompleteReset} className="mt-4 space-y-3">
             <div>
               <label className="block text-xs font-medium text-[#0C2D58]">Account Email</label>
-              <div className="mt-1 flex gap-2">
+              <div className="mt-1 flex flex-col gap-2 sm:flex-row">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="flex-1 rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-2 text-sm"
+                  className="min-w-0 flex-1 rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-2 text-sm"
                 />
                 <button
                   type="button"
                   onClick={handleRequestReset}
-                  className="rounded-lg border border-[#0B6B2B] px-3 py-2 text-xs font-semibold text-[#0B6B2B] hover:bg-[#0B6B2B]/5"
+                  className="min-h-10 shrink-0 rounded-lg border border-[#0B6B2B] px-3 py-2 text-xs font-semibold text-[#0B6B2B] hover:bg-[#0B6B2B]/5"
                 >
                   Request Token
                 </button>

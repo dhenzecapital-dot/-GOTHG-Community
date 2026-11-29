@@ -425,47 +425,47 @@ export function SustainableDevelopmentPage({
       </nav>
 
       {/* 1. HERO SECTION */}
-      <section className="glass-panel relative overflow-hidden rounded-3xl p-7 sm:p-10 lg:p-12">
+      <section className="glass-panel relative overflow-hidden rounded-3xl p-5 sm:p-10 lg:p-12">
         <div className="gold-hairline absolute inset-x-10 top-0 opacity-80" />
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
-            <p className="font-mono text-xs font-semibold tracking-widest uppercase text-[#0B6B2B]">
+        <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12">
+          <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-7">
+            <p className="font-mono text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#0B6B2B]">
               GLOBAL DEVELOPMENT INITIATIVES · {ORG_INFO.legalName} · REG. NO. {ORG_INFO.regNumber}
             </p>
-            <h1 className="font-serif text-3xl font-bold tracking-tight text-[#0C2D58] sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+            <h1 className="font-serif text-[clamp(1.75rem,6vw,3rem)] leading-[1.12] font-bold tracking-tight text-[#0C2D58]">
               Sustainable Development &amp; Global Partnerships
             </h1>
-            <p className="text-sm font-semibold tracking-wide text-[#B08D22]">
+            <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#B08D22]">
               {ORG_INFO.operatingName} · {ORG_INFO.tagline} · {ORG_INFO.promise}
             </p>
-            <p className="max-w-2xl text-base leading-relaxed text-[#0C2D58]/85">
+            <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#0C2D58]/85">
               GOTHG Church Incorporated advances community-centered sustainable development rooted in faith, compassion,
               human dignity, and responsible innovation. Aligned with the United Nations 17 Sustainable Development
               Goals and our six integrated program divisions, these initiatives invite donors, foundations, government
               agencies, and technical collaborators to build resilient, thriving communities together.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => scrollToElement('sdg-program-portfolio')}
-                className="btn-gold-glow inline-flex items-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#074C1E] whitespace-nowrap shrink-0"
+                className="btn-gold-glow inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#074C1E]"
               >
-                Explore Our Programs
-                <ArrowRight className="h-4 w-4" />
+                <span>Explore Our Programs</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => scrollToElement('partnership-inquiry')}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#0C2D58]/25 bg-white px-5 py-3 text-sm font-semibold text-[#0C2D58] transition-colors hover:border-[#D4AF37] hover:text-[#0B6B2B] whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 rounded-xl border border-[#0C2D58]/25 bg-white px-5 py-3 text-center text-sm font-semibold text-[#0C2D58] transition-colors hover:border-[#D4AF37] hover:text-[#0B6B2B]"
               >
-                <Handshake className="h-4 w-4 text-[#B08D22]" />
-                Become a Development Partner
+                <Handshake className="h-4 w-4 shrink-0 text-[#B08D22]" />
+                <span>Become a Development Partner</span>
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#D4AF37]/45 bg-[#0C2D58]/5 shadow-lg">
               <ResilientPhoto
                 src={SUSTAINABLE_HERO_IMAGE.src}
@@ -484,12 +484,12 @@ export function SustainableDevelopmentPage({
 
       {/* 2. OUR COMMITMENT TO SUSTAINABLE DEVELOPMENT + INTERACTIVE 17-SDG GRID */}
       <section className="space-y-8">
-        <div className="glass-panel rounded-3xl p-7 sm:p-10 space-y-6">
+        <div className="glass-panel rounded-3xl p-5 sm:p-10 space-y-6">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#B08D22]">
               Institutional Mandate &amp; Accountability
             </p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#0C2D58]">
+            <h2 className="mt-1 font-serif text-2xl font-bold text-[#0C2D58] sm:text-3xl">
               Our Commitment to Sustainable Development
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#0C2D58]/80">
@@ -676,12 +676,12 @@ export function SustainableDevelopmentPage({
               ))}
             </select>
 
-            <div className="grid grid-cols-2 gap-2 lg:col-span-1">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-1">
               <select
                 aria-label="Filter by target beneficiary"
                 value={beneficiaryFilter}
                 onChange={(e) => setBeneficiaryFilter(e.target.value)}
-                className="rounded-lg border border-[#0C2D58]/20 bg-white px-2 py-2 text-xs text-[#0C2D58]"
+                className="w-full min-w-0 rounded-lg border border-[#0C2D58]/20 bg-white px-2 py-2 text-xs text-[#0C2D58]"
               >
                 <option value="ALL">All Beneficiaries</option>
                 {filterOptions.beneficiaryGroups.map((bg) => (
@@ -694,7 +694,7 @@ export function SustainableDevelopmentPage({
                 aria-label="Filter by program status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="rounded-lg border border-[#0C2D58]/20 bg-white px-2 py-2 text-xs text-[#0C2D58]"
+                className="w-full min-w-0 rounded-lg border border-[#0C2D58]/20 bg-white px-2 py-2 text-xs text-[#0C2D58]"
               >
                 <option value="ALL">All Statuses</option>
                 {filterOptions.statuses.map((st) => (
@@ -744,14 +744,14 @@ export function SustainableDevelopmentPage({
 
             {/* 5. AI DEVELOPMENT PROGRAMS SECTION (09–12) */}
             {aiPrograms.length > 0 && (
-              <div className="glass-navy relative overflow-hidden rounded-3xl p-7 sm:p-10 space-y-8">
+              <div className="glass-navy relative overflow-hidden rounded-3xl p-5 sm:p-10 space-y-6 sm:space-y-8">
                 <div className="gold-hairline absolute inset-x-10 top-0 opacity-80" />
                 <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#D4AF37]/30 pb-6">
-                  <div className="max-w-3xl">
+                  <div className="min-w-0 max-w-3xl">
                     <p className="font-mono text-xs font-semibold tracking-widest uppercase text-[#D4AF37]">
                       Initiative of {ORG_INFO.legalName} ({ORG_INFO.regNumber})
                     </p>
-                    <h2 className="mt-2 font-serif text-3xl font-bold text-white">
+                    <h2 className="mt-2 font-serif text-2xl font-bold text-white sm:text-3xl">
                       GOTHG AI Innovation &amp; Development Network
                     </h2>
                     <p className="mt-1 font-serif text-lg italic text-[#F3E5AB]">

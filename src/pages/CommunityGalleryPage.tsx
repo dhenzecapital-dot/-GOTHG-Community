@@ -302,18 +302,18 @@ export function CommunityGalleryPage({ user, onNavigate }: CommunityGalleryPageP
   const activeCategoryMeta = GALLERY_CATEGORIES.find((c) => c.id === activeCategory);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       {/* Editorial Header */}
-      <section className="border-b border-[#D4AF37]/35 pb-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
+      <section className="border-b border-[#D4AF37]/35 pb-6 sm:pb-8">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 max-w-3xl">
             <p className="text-xs font-semibold tracking-wider text-[#0B6B2B]">
               {ORG_INFO.legalName} · Historical Documentary Archive
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0C2D58] sm:text-5xl">
+            <h1 className="mt-2 font-serif text-[clamp(1.85rem,6vw,3rem)] leading-[1.12] font-bold tracking-tight text-[#0C2D58]">
               Our Community in Action
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#0C2D58]/80">
+            <p className="mt-3 text-sm leading-relaxed text-[#0C2D58]/80 sm:mt-4 sm:text-base">
               A historical record of the people, livelihood initiatives, cooperative work, educational sessions,
               and charitable outreach of {ORG_INFO.operatingName}. Every photograph published in this archive
               preserves the original documentary record of our community without artificial alteration.
@@ -515,7 +515,7 @@ export function CommunityGalleryPage({ user, onNavigate }: CommunityGalleryPageP
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => handleSelectCategory(category.id)}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 sm:text-sm ${
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:gap-2 sm:px-4 sm:text-sm ${
                   isActive
                     ? 'bg-[#0C2D58] text-[#F9F5E6]'
                     : 'text-[#0C2D58]/80 hover:bg-[#F9F5E6] hover:text-[#0B6B2B]'

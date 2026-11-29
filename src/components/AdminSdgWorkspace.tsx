@@ -316,7 +316,7 @@ export function AdminSdgWorkspace({
 
       {/* Filters */}
       <div className="rounded-xl border border-[#0C2D58]/12 bg-white p-4 flex flex-wrap items-center gap-3">
-        <div className="relative flex-1 min-w-[200px]">
+        <div className="relative w-full min-w-0 flex-1 sm:min-w-[200px]">
           <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#0C2D58]/45" />
           <input
             type="text"
@@ -329,7 +329,7 @@ export function AdminSdgWorkspace({
         <select
           value={sdgFilter}
           onChange={(e) => setSdgFilter(Number(e.target.value))}
-          className="rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 text-xs"
+          className="w-full sm:w-auto rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 text-xs"
         >
           <option value={0}>All 17 SDGs</option>
           {SDG_GOALS.map((g) => (
@@ -341,7 +341,7 @@ export function AdminSdgWorkspace({
         <select
           value={divFilter}
           onChange={(e) => setDivFilter(Number(e.target.value))}
-          className="rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 text-xs"
+          className="w-full sm:w-auto rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 text-xs"
         >
           <option value={0}>All 6 Divisions</option>
           {PROGRAM_DIVISIONS.map((d) => (
@@ -353,7 +353,7 @@ export function AdminSdgWorkspace({
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 text-xs"
+          className="w-full sm:w-auto rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 text-xs"
         >
           <option value="ALL">All Statuses</option>
           <option value="Proposed / Open for Partnership">Proposed / Open for Partnership</option>
@@ -589,7 +589,7 @@ export function AdminSdgWorkspace({
                 <select
                   value={form.aiCategory}
                   onChange={(e) => setForm({ ...form, aiCategory: e.target.value })}
-                  className="flex-1 min-w-[240px] rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-1.5"
+                  className="w-full min-w-0 flex-1 sm:min-w-[220px] rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-1.5"
                 >
                   <option value="">Select AI Development Category...</option>
                   {AI_DEVELOPMENT_PROGRAM_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}

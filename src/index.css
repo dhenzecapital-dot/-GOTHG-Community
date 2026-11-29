@@ -16,16 +16,35 @@
 }
 
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     background-color: #F9F5E6;
     color: #0C2D58;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  img, svg, video, canvas {
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   :focus-visible {

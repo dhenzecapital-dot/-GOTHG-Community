@@ -148,14 +148,14 @@ export function SdgProgramsPublic({
   return (
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
       {/* 1. Hero Section */}
-      <section className="glass-panel relative overflow-hidden rounded-2xl p-7 sm:p-10">
+      <section className="glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-8 lg:p-10">
         <div className="gold-hairline absolute inset-x-10 top-0 opacity-75" />
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#0B6B2B]">
+        <div className="grid items-end gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-8">
+            <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#0B6B2B]">
               {ORG_INFO.legalName} · Reg. No. {ORG_INFO.regNumber} · {ORG_INFO.tagline}
             </p>
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0C2D58] sm:text-4xl lg:text-5xl">
+            <h1 className="mt-2 font-serif text-[clamp(1.75rem,6vw,3rem)] leading-[1.12] font-bold tracking-tight text-[#0C2D58]">
               Sustainable Community Development Programs
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#0C2D58]/85 sm:text-base">
@@ -164,7 +164,7 @@ export function SdgProgramsPublic({
               and our six integrated ministry and development divisions.
             </p>
           </div>
-          <div className="lg:col-span-4 space-y-3">
+          <div className="min-w-0 lg:col-span-4 space-y-3">
             <div className="rounded-xl border border-[#D4AF37]/40 bg-[#FCFBF5] p-4 text-xs text-[#0C2D58]/85">
               <p className="font-semibold text-[#0B6B2B]">Governance &amp; Transparency Standard</p>
               <p className="mt-1 leading-relaxed">
@@ -305,12 +305,12 @@ export function SdgProgramsPublic({
         </div>
 
         {/* Sector & Feature Toggles */}
-        <div className="flex flex-wrap items-center gap-3 border-t border-[#0C2D58]/10 pt-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 border-t border-[#0C2D58]/10 pt-3">
           <select
             aria-label="Filter by sector"
             value={selectedSector}
             onChange={(e) => setSelectedSector(e.target.value)}
-            className="rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-1.5 text-xs font-medium text-[#0C2D58]"
+            className="w-full sm:w-auto rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-2 text-xs font-medium text-[#0C2D58]"
           >
             {SECTORS.map((sec) => (
               <option key={sec} value={sec}>
@@ -322,27 +322,27 @@ export function SdgProgramsPublic({
           <button
             type="button"
             onClick={() => setAiOnly((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
               aiOnly
                 ? 'bg-[#0C2D58] text-[#F9F5E6]'
                 : 'border border-[#0C2D58]/20 bg-white text-[#0C2D58] hover:border-[#D4AF37]'
             }`}
           >
-            <Bot className="h-3.5 w-3.5" />
-            AI Innovation Network
+            <Bot className="h-3.5 w-3.5 shrink-0" />
+            <span>AI Innovation Network</span>
           </button>
 
           <button
             type="button"
             onClick={() => setFundingOnly((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
               fundingOnly
                 ? 'bg-[#B08D22] text-white'
                 : 'border border-[#0C2D58]/20 bg-white text-[#0C2D58] hover:border-[#D4AF37]'
             }`}
           >
-            <Globe2 className="h-3.5 w-3.5" />
-            Grant &amp; Partner Funded
+            <Globe2 className="h-3.5 w-3.5 shrink-0" />
+            <span>Grant &amp; Partner Funded</span>
           </button>
         </div>
       </section>
@@ -456,14 +456,14 @@ export function SdgProgramsPublic({
       </section>
 
       {/* 5. Dedicated Section: AI Innovation and Community Technology Programs */}
-      <section className="glass-navy relative overflow-hidden rounded-3xl p-7 text-[#F9F5E6] sm:p-10">
+      <section className="glass-navy relative overflow-hidden rounded-3xl p-5 text-[#F9F5E6] sm:p-10">
         <div className="gold-hairline absolute inset-x-10 top-0 opacity-80" />
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D4AF37]/30 pb-5">
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-xs font-semibold tracking-widest uppercase text-[#D4AF37]">
               {ORG_INFO.aiInitiativeName} · 18 Specialized Development Categories
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-white">
+            <h2 className="mt-2 font-serif text-2xl font-bold text-white sm:text-3xl">
               AI Innovation and Community Technology Programs
             </h2>
             <p className="mt-2 max-w-3xl text-sm text-[#F9F5E6]/80">
@@ -474,10 +474,10 @@ export function SdgProgramsPublic({
           <button
             type="button"
             onClick={() => onNavigate('/ai-network')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#43B649] whitespace-nowrap shrink-0"
+            className="inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#43B649]"
           >
-            Explore 18 AI Agents &amp; Hub
-            <ArrowRight className="h-4 w-4" />
+            <span>Explore 18 AI Agents &amp; Hub</span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
 
@@ -561,7 +561,7 @@ export function SdgProgramsPublic({
             aria-label="Filter funding category"
             value={fundingCatFilter}
             onChange={(e) => setFundingCatFilter(e.target.value)}
-            className="rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-2 text-xs text-[#0C2D58]"
+            className="w-full sm:w-auto rounded-lg border border-[#0C2D58]/20 bg-white px-3 py-2 text-xs text-[#0C2D58]"
           >
             {fundingCategories.map((cat) => (
               <option key={cat} value={cat}>
@@ -697,7 +697,7 @@ export function SdgProgramsPublic({
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-3 border-t border-[#0C2D58]/10 pt-4">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[#0C2D58]/10 pt-4">
               <button
                 type="button"
                 onClick={() => setDetailProgram(null)}

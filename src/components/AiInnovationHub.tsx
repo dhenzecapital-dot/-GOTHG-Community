@@ -59,16 +59,16 @@ export function AiInnovationHub({
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="glass-navy relative overflow-hidden rounded-3xl p-8 lg:p-12 text-[#F9F5E6]">
-        <div className="gold-hairline absolute inset-x-12 top-0 opacity-80" />
+      <div className="glass-navy relative overflow-hidden rounded-2xl p-5 text-[#F9F5E6] sm:rounded-3xl sm:p-8 lg:p-12">
+        <div className="gold-hairline absolute inset-x-8 top-0 opacity-80 sm:inset-x-12" />
 
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
           {/* Left: Interactive 6-Module AI Network Topology */}
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37]">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#D4AF37]">
               {ORG_INFO.aiInitiativeName} · Initiative of {ORG_INFO.legalName}
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="mt-2 font-serif text-[clamp(1.5rem,5vw,2.25rem)] leading-tight font-semibold text-white">
               Six AI Innovation Modules &amp; 18 Specialized Agents
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#F9F5E6]/85">
@@ -76,10 +76,10 @@ export function AiInnovationHub({
             </p>
 
             {/* Luminous Interactive SVG Network Topology */}
-            <div className="mt-7 rounded-2xl border border-[#D4AF37]/25 bg-[#071C38]/75 p-4 sm:p-6">
+            <div className="mt-6 rounded-2xl border border-[#D4AF37]/25 bg-[#071C38]/75 p-3.5 sm:mt-7 sm:p-6">
               <svg
                 viewBox="0 0 720 420"
-                className="h-auto w-full"
+                className="hidden h-auto w-full sm:block"
                 role="img"
                 aria-label="Interactive GOTHG AI Innovation Network Diagram"
               >
@@ -176,13 +176,13 @@ export function AiInnovationHub({
                 })}
               </svg>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:hidden">
+              <div className="grid grid-cols-1 gap-2 sm:mt-4 sm:grid-cols-2 md:grid-cols-3 lg:hidden">
                 {NETWORK_MODULES.map((mod) => (
                   <button
                     key={mod.id}
                     type="button"
                     onClick={() => setSelectedId(mod.id)}
-                    className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                    className={`min-h-10 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
                       selectedId === mod.id
                         ? 'border-[#D4AF37] bg-[#0B6B2B] text-white'
                         : 'border-white/15 bg-white/5 text-[#F9F5E6]/85 hover:border-[#D4AF37]/50'
@@ -196,22 +196,22 @@ export function AiInnovationHub({
           </div>
 
           {/* Right: Selected Module & Agents */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <motion.div
               key={selectedModule.id}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28 }}
-              className="rounded-2xl border border-[#D4AF37]/30 bg-white/6 p-6 sm:p-7 backdrop-blur-md"
+              className="rounded-2xl border border-[#D4AF37]/30 bg-white/6 p-5 backdrop-blur-md sm:p-7"
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B6B2B] ring-1 ring-[#D4AF37]/60">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6B2B] ring-1 ring-[#D4AF37]/60">
                     <selectedModule.icon className="h-5 w-5 text-[#D4AF37]" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-medium text-[#D4AF37]">Active AI Module</p>
-                    <h3 className="font-serif text-lg font-semibold text-white">{selectedModule.groupName}</h3>
+                    <h3 className="font-serif text-base font-semibold text-white sm:text-lg">{selectedModule.groupName}</h3>
                   </div>
                 </div>
                 <Cpu className="h-5 w-5 text-[#43B649] shrink-0" />

@@ -89,16 +89,18 @@ function PageHeaderBanner({
   image?: { src: string; alt: string; caption?: string };
 }) {
   return (
-    <div className="glass-panel relative overflow-hidden rounded-2xl p-7 sm:p-9">
-      <div className="gold-hairline absolute inset-x-10 top-0 opacity-75" />
-      <div className={image ? 'grid items-center gap-7 lg:grid-cols-12' : ''}>
-        <div className={image ? 'lg:col-span-7' : ''}>
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#0B6B2B]">{eyebrow}</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#0C2D58] sm:text-4xl">{title}</h1>
+    <div className="glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-8 lg:p-9">
+      <div className="gold-hairline absolute inset-x-6 top-0 opacity-75 sm:inset-x-10" />
+      <div className={image ? 'grid items-center gap-6 lg:grid-cols-12 lg:gap-7' : ''}>
+        <div className={image ? 'min-w-0 lg:col-span-7' : 'min-w-0'}>
+          <p className="text-xs font-semibold tracking-wider uppercase text-[#0B6B2B]">{eyebrow}</p>
+          <h1 className="mt-2 font-serif text-[clamp(1.6rem,5.2vw,2.35rem)] leading-[1.15] font-bold tracking-tight text-[#0C2D58]">
+            {title}
+          </h1>
           {subtitle && <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-[#0C2D58]/80 sm:text-base">{subtitle}</p>}
         </div>
         {image && (
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#0C2D58]/5 shadow-md">
               <ResilientPhoto
                 src={image.src}
@@ -396,61 +398,61 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
   // ============================================================
   if (path === '/') {
     return (
-      <div className="space-y-20 pb-20">
-        {/* 1. Cinematic Sanctuary Hero Section */}
-        <section className="sanctuary-hero-bg relative overflow-hidden border-b border-[#D4AF37]/30 py-14 lg:py-20">
+      <div className="space-y-12 pb-14 sm:space-y-16 sm:pb-16 lg:space-y-20 lg:pb-20">
+        {/* 1. Responsive Sanctuary Hero Section */}
+        <section className="sanctuary-hero-bg relative overflow-hidden border-b border-[#D4AF37]/30 py-6 sm:py-12 lg:py-20">
           <SanctuaryAtmosphere variant="hero" />
 
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-stretch gap-10 lg:grid-cols-12">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-stretch gap-6 md:gap-8 lg:grid-cols-12 lg:gap-10">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="glass-cream flex flex-col justify-between rounded-3xl p-7 sm:p-10 lg:col-span-7"
+                className="glass-cream flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:rounded-3xl sm:p-8 lg:col-span-7 lg:p-10"
               >
-                <div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-semibold tracking-wider text-[#0B6B2B]">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold tracking-wide text-[#0B6B2B] sm:text-xs">
                     <span>{ORG_INFO.legalName}</span>
-                    <span className="text-[#D4AF37]">·</span>
+                    <span className="text-[#D4AF37]" aria-hidden="true">·</span>
                     <span className="text-[#0C2D58]/75">Reg. No. {ORG_INFO.regNumber}</span>
-                    <span className="text-[#D4AF37]">·</span>
+                    <span className="text-[#D4AF37]" aria-hidden="true">·</span>
                     <span className="text-[#0C2D58]/75">{ORG_INFO.purposeStatement}</span>
                   </div>
 
-                  <h1 className="mt-4 font-serif text-4xl font-bold tracking-tight text-[#0C2D58] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+                  <h1 className="mt-3 font-serif text-[clamp(1.75rem,6.5vw,3.25rem)] leading-[1.12] font-bold tracking-tight text-[#0C2D58] sm:mt-4">
                     {ORG_INFO.operatingName}
                   </h1>
 
-                  <p className="mt-4 font-serif text-xl italic text-[#0B6B2B] sm:text-2xl">
+                  <p className="mt-3 font-serif text-[clamp(1.05rem,3.8vw,1.5rem)] italic text-[#0B6B2B] sm:mt-4">
                     {ORG_INFO.tagline}
                   </p>
-                  <p className="mt-1 text-sm font-semibold tracking-wide text-[#B08D22]">
+                  <p className="mt-1 text-xs font-semibold tracking-wide text-[#B08D22] sm:text-sm">
                     {ORG_INFO.promise} · {ORG_INFO.platformName}
                   </p>
 
-                  <div className="gold-hairline my-6 w-48 opacity-75" />
+                  <div className="gold-hairline my-4 w-32 max-w-full opacity-75 sm:my-6 sm:w-48" />
 
-                  <p className="max-w-2xl text-base leading-relaxed text-[#0C2D58]/85">
+                  <p className="max-w-2xl text-[15px] leading-relaxed text-[#0C2D58]/85 sm:text-base">
                     {ORG_INFO.mission}
                   </p>
                 </div>
 
-                {/* Primary Hero CTAs */}
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                {/* Primary Hero CTAs — Stacked full-width on narrow mobile, inline wrap on sm+ */}
+                <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="button"
                     onClick={() => onNavigate('/about')}
-                    className="btn-gold-glow inline-flex items-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#074C1E]"
+                    className="btn-gold-glow inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-3 text-sm font-semibold text-white hover:bg-[#074C1E] sm:w-auto"
                   >
                     Explore Our Community
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => onNavigate('/programs')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#0C2D58]/25 bg-white/90 px-5 py-3 text-sm font-semibold text-[#0C2D58] transition-all hover:-translate-y-0.5 hover:border-[#D4AF37] hover:text-[#0B6B2B]"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#0C2D58]/25 bg-white/90 px-5 py-3 text-sm font-semibold text-[#0C2D58] transition-all hover:-translate-y-0.5 hover:border-[#D4AF37] hover:text-[#0B6B2B] sm:w-auto"
                   >
                     Discover Our Programs
                   </button>
@@ -458,9 +460,9 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
                   <button
                     type="button"
                     onClick={() => (user ? onNavigate('/portal') : onOpenAuth())}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/65 bg-[#FCFBF5] px-5 py-3 text-sm font-semibold text-[#0C2D58] transition-all hover:-translate-y-0.5 hover:bg-[#D4AF37]/15"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/65 bg-[#FCFBF5] px-5 py-3 text-sm font-semibold text-[#0C2D58] transition-all hover:-translate-y-0.5 hover:bg-[#D4AF37]/15 sm:w-auto"
                   >
-                    <Sparkles className="h-4 w-4 text-[#B08D22]" />
+                    <Sparkles className="h-4 w-4 shrink-0 text-[#B08D22]" aria-hidden="true" />
                     {user ? 'Open Member Portal' : 'Become a Member'}
                   </button>
                 </div>
@@ -470,7 +472,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-5"
+                className="min-w-0 lg:col-span-5"
               >
                 <SanctuaryGardenIllustration />
               </motion.div>
@@ -482,34 +484,34 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
 
         {/* 2 & 3. Organization Mission & Institutional Vision */}
         <motion.section {...revealProps} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="glass-panel relative overflow-hidden rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-0.5">
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="glass-panel relative overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-0.5 sm:p-8">
               <div className="gold-hairline absolute inset-x-8 top-0 opacity-65" />
               <p className="text-xs font-semibold tracking-widest uppercase text-[#B08D22]">01. Organizational Mission</p>
-              <h2 className="mt-2 font-serif text-2xl font-semibold text-[#0B6B2B]">Our Calling &amp; Purpose</h2>
-              <p className="mt-4 leading-relaxed text-[#0C2D58]/85">{ORG_INFO.mission}</p>
+              <h2 className="mt-2 font-serif text-xl font-semibold text-[#0B6B2B] sm:text-2xl">Our Calling &amp; Purpose</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#0C2D58]/85 sm:mt-4 sm:text-base">{ORG_INFO.mission}</p>
               <button
                 type="button"
                 onClick={() => onNavigate('/about')}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B6B2B] transition-colors hover:text-[#074C1E]"
+                className="mt-5 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#0B6B2B] transition-colors hover:text-[#074C1E] sm:mt-6"
               >
                 Read Full Organizational Profile
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
             </div>
 
-            <div className="glass-panel relative overflow-hidden rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-0.5">
+            <div className="glass-panel relative overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-0.5 sm:p-8">
               <div className="gold-hairline absolute inset-x-8 top-0 opacity-65" />
               <p className="text-xs font-semibold tracking-widest uppercase text-[#B08D22]">02. Institutional Vision</p>
-              <h2 className="mt-2 font-serif text-2xl font-semibold text-[#0C2D58]">A Compassionate Future</h2>
-              <p className="mt-4 leading-relaxed text-[#0C2D58]/85">{ORG_INFO.vision}</p>
+              <h2 className="mt-2 font-serif text-xl font-semibold text-[#0C2D58] sm:text-2xl">A Compassionate Future</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#0C2D58]/85 sm:mt-4 sm:text-base">{ORG_INFO.vision}</p>
               <button
                 type="button"
                 onClick={() => onNavigate('/mission')}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B6B2B] transition-colors hover:text-[#074C1E]"
+                className="mt-5 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#0B6B2B] transition-colors hover:text-[#074C1E] sm:mt-6"
               >
                 Explore Core Values &amp; Principles
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
             </div>
           </div>
@@ -672,13 +674,13 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
 
         {/* 6B. Homepage Community Photo Gallery Section */}
         <motion.section {...revealProps} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FCFBF5] p-7 sm:p-10">
+          <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#FCFBF5] p-5 sm:p-8 lg:p-10">
             <div className="flex flex-col gap-5 border-b border-[#0C2D58]/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl">
+              <div className="min-w-0 max-w-2xl">
                 <p className="text-xs font-semibold tracking-wider text-[#0B6B2B]">
                   Historical Documentary Archive · {ORG_INFO.operatingName}
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0C2D58] sm:text-4xl">
+                <h2 className="mt-2 font-serif text-[clamp(1.6rem,5vw,2.25rem)] font-semibold text-[#0C2D58]">
                   Our Community in Action
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#0C2D58]/80 sm:text-base">
@@ -689,10 +691,10 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               <button
                 type="button"
                 onClick={() => onNavigate('/gallery')}
-                className="btn-gold-glow inline-flex min-h-11 items-center gap-2 self-start rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E] whitespace-nowrap shrink-0 lg:self-auto"
+                className="btn-gold-glow inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E] sm:w-auto sm:self-start lg:self-auto"
               >
                 Open Community Gallery
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
 
@@ -762,8 +764,8 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
 
         {/* 7. Volunteer, Partnerships, Donations CTA */}
         <motion.section {...revealProps} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="glass-cream rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-0.5">
+          <div className="grid gap-5 sm:gap-6 md:grid-cols-3">
+            <div className="glass-cream rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-0.5 sm:p-7">
               <h3 className="font-serif text-xl font-semibold text-[#0B6B2B]">Serve as a Volunteer</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#0C2D58]/80">
                 Share your skills across worship, community outreach, education, wellness, media, or sustainability.
@@ -771,13 +773,13 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               <button
                 type="button"
                 onClick={() => onNavigate('/volunteer')}
-                className="btn-gold-glow mt-5 rounded-xl bg-[#0B6B2B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#074C1E]"
+                className="btn-gold-glow mt-5 min-h-10 w-full rounded-xl bg-[#0B6B2B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#074C1E] sm:w-auto"
               >
                 Volunteer Registration
               </button>
             </div>
 
-            <div className="glass-cream rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-0.5">
+            <div className="glass-cream rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-0.5 sm:p-7">
               <h3 className="font-serif text-xl font-semibold text-[#0C2D58]">Partnerships &amp; Funding</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#0C2D58]/80">
                 Review our transparent funding pipeline, Memoranda of Agreement, and institutional partnerships.
@@ -785,13 +787,13 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               <button
                 type="button"
                 onClick={() => onNavigate('/partnerships')}
-                className="mt-5 rounded-xl border border-[#0C2D58]/30 bg-white px-4 py-2.5 text-xs font-semibold text-[#0C2D58] transition-colors hover:border-[#D4AF37] hover:text-[#0B6B2B]"
+                className="mt-5 min-h-10 w-full rounded-xl border border-[#0C2D58]/30 bg-white px-4 py-2.5 text-xs font-semibold text-[#0C2D58] transition-colors hover:border-[#D4AF37] hover:text-[#0B6B2B] sm:w-auto"
               >
                 Partnerships &amp; Grants
               </button>
             </div>
 
-            <div className="glass-panel rounded-2xl border-[#D4AF37]/45 p-7 transition-transform duration-300 hover:-translate-y-0.5">
+            <div className="glass-panel rounded-2xl border-[#D4AF37]/45 p-5 transition-transform duration-300 hover:-translate-y-0.5 sm:p-7">
               <h3 className="font-serif text-xl font-semibold text-[#0B6B2B]">Stewardship &amp; Giving</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#0C2D58]/80">
                 Every contribution is audited, verified with separation of duties, and issued an official receipt.
@@ -799,7 +801,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               <button
                 type="button"
                 onClick={() => onNavigate('/donate')}
-                className="mt-5 rounded-xl bg-[#0C2D58] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#092040]"
+                className="mt-5 min-h-10 w-full rounded-xl bg-[#0C2D58] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#092040] sm:w-auto"
               >
                 Donation Information
               </button>
@@ -809,9 +811,9 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
 
         {/* 8. Contact Strip */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="glass-panel flex flex-wrap items-center justify-between gap-6 rounded-2xl p-8">
-            <div>
-              <h2 className="font-serif text-2xl font-semibold text-[#0C2D58]">Connect With Our Community</h2>
+          <div className="glass-panel flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="min-w-0">
+              <h2 className="font-serif text-xl font-semibold text-[#0C2D58] sm:text-2xl">Connect With Our Community</h2>
               <p className="mt-1 text-sm text-[#0C2D58]/80">
                 Have questions about worship, outreach programs, partnerships, or RA 10173 data privacy?
               </p>
@@ -819,7 +821,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             <button
               type="button"
               onClick={() => onNavigate('/contact')}
-              className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]"
+              className="btn-gold-glow min-h-11 w-full shrink-0 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E] sm:w-auto"
             >
               Contact GOTHG Team
             </button>
@@ -842,40 +844,40 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           image={VISUAL_ASSETS.heroSanctuary}
         />
 
-        <div className="glass-panel rounded-2xl p-8 space-y-4">
-          <h2 className="font-serif text-2xl font-semibold text-[#0B6B2B]">Institutional Identity &amp; Governance</h2>
+        <div className="glass-panel rounded-2xl p-5 sm:p-8 space-y-4">
+          <h2 className="font-serif text-xl font-semibold text-[#0B6B2B] sm:text-2xl">Institutional Identity &amp; Governance</h2>
           <p className="leading-relaxed text-[#0C2D58]/85">{ORG_INFO.mission}</p>
           <p className="leading-relaxed text-[#0C2D58]/85">{ORG_INFO.vision}</p>
           <div className="grid gap-4 border-t border-[#D4AF37]/25 pt-5 sm:grid-cols-2 lg:grid-cols-3 text-xs">
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold text-[#0B6B2B]">Contact Person</p>
               <p className="mt-1 inline-flex items-center gap-1.5 font-medium text-[#0C2D58]">
                 <User className="h-3.5 w-3.5 text-[#0B6B2B] shrink-0" />
                 {ORG_INFO.contactPerson}
               </p>
             </div>
-            <div className="sm:col-span-2">
+            <div className="min-w-0 sm:col-span-2">
               <p className="font-semibold text-[#0B6B2B]">Office Address</p>
               <p className="mt-1 inline-flex items-start gap-1.5 text-[#0C2D58]">
                 <MapPin className="h-3.5 w-3.5 text-[#B08D22] shrink-0 mt-0.5" />
                 {ORG_INFO.officeAddress}
               </p>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold text-[#0B6B2B]">Mobile Phone</p>
               <a href={ORG_INFO.mobilePhoneTel} className="mt-1 inline-flex items-center gap-1.5 font-mono text-[#0C2D58] hover:text-[#0B6B2B]">
-                <Phone className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <Phone className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
                 {ORG_INFO.mobilePhone}
               </a>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold text-[#0B6B2B]">WhatsApp</p>
               <a href={ORG_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 font-mono text-[#0C2D58] hover:text-[#0B6B2B]">
-                <MessageCircle className="h-3.5 w-3.5 text-[#43B649]" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#43B649] shrink-0" />
                 {ORG_INFO.whatsappNumber}
               </a>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-semibold text-[#0B6B2B]">Official Email</p>
               <a href={ORG_INFO.emailMailto} className="mt-1 inline-flex items-center gap-1.5 text-[#0C2D58] hover:text-[#0B6B2B] break-all">
                 <Mail className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
@@ -886,26 +888,26 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           <p className="border-t border-[#D4AF37]/25 pt-4 text-xs text-[#0C2D58]/70">{ORG_INFO.regulatoryNote}</p>
         </div>
 
-        <div className="glass-panel rounded-2xl p-8">
-          <h2 className="font-serif text-2xl font-semibold text-[#0C2D58]">Official Brand Emblem Applications</h2>
+        <div className="glass-panel rounded-2xl p-5 sm:p-8">
+          <h2 className="font-serif text-xl font-semibold text-[#0C2D58] sm:text-2xl">Official Brand Emblem Applications</h2>
           <p className="mt-1 text-sm text-[#0C2D58]/75">
             Preserved without distortion, stretching, recoloring, or cropping across all media.
           </p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-4">
-            <div className="flex flex-col items-center rounded-xl border border-[#D4AF37]/25 bg-[#FCFBF5] p-5 text-center">
-              <EmblemImage sizeClass="h-16 w-16" variant="full" />
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+            <div className="flex flex-col items-center rounded-xl border border-[#D4AF37]/25 bg-[#FCFBF5] p-4 sm:p-5 text-center">
+              <EmblemImage sizeClass="h-14 w-14 sm:h-16 sm:w-16" variant="full" />
               <span className="mt-3 text-xs font-medium text-[#0C2D58]">Full Color Header</span>
             </div>
-            <div className="flex flex-col items-center rounded-xl border border-[#D4AF37]/25 bg-[#FCFBF5] p-5 text-center">
+            <div className="flex flex-col items-center rounded-xl border border-[#D4AF37]/25 bg-[#FCFBF5] p-4 sm:p-5 text-center">
               <EmblemImage sizeClass="h-12 w-12" variant="compact" />
               <span className="mt-3 text-xs font-medium text-[#0C2D58]">Compact App Icon</span>
             </div>
-            <div className="flex flex-col items-center rounded-xl border border-[#0C2D58]/15 bg-white p-5 text-center">
-              <EmblemImage sizeClass="h-16 w-16" variant="monochrome" />
+            <div className="flex flex-col items-center rounded-xl border border-[#0C2D58]/15 bg-white p-4 sm:p-5 text-center">
+              <EmblemImage sizeClass="h-14 w-14 sm:h-16 sm:w-16" variant="monochrome" />
               <span className="mt-3 text-xs font-medium text-[#0C2D58]">Monochrome Print</span>
             </div>
-            <div className="flex flex-col items-center rounded-xl bg-[#0C2D58] p-5 text-center ring-1 ring-[#D4AF37]/40">
-              <EmblemImage sizeClass="h-16 w-16" variant="darkSurface" />
+            <div className="flex flex-col items-center rounded-xl bg-[#0C2D58] p-4 sm:p-5 text-center ring-1 ring-[#D4AF37]/40">
+              <EmblemImage sizeClass="h-14 w-14 sm:h-16 sm:w-16" variant="darkSurface" />
               <span className="mt-3 text-xs font-medium text-white">Dark Surface Variant</span>
             </div>
           </div>
@@ -922,11 +924,11 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
       <div className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
         <PageHeaderBanner eyebrow="Identity & Purpose" title="Mission, Vision & Core Values" />
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="glass-panel rounded-2xl p-8">
+          <div className="glass-panel rounded-2xl p-5 sm:p-8">
             <h2 className="font-serif text-2xl font-semibold text-[#0B6B2B]">Mission</h2>
             <p className="mt-3 leading-relaxed text-[#0C2D58]/85">{ORG_INFO.mission}</p>
           </div>
-          <div className="glass-panel rounded-2xl p-8">
+          <div className="glass-panel rounded-2xl p-5 sm:p-8">
             <h2 className="font-serif text-2xl font-semibold text-[#0C2D58]">Vision</h2>
             <p className="mt-3 leading-relaxed text-[#0C2D58]/85">{ORG_INFO.vision}</p>
           </div>
@@ -992,20 +994,22 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
     return (
       <div className="mx-auto max-w-6xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
         {FeedbackBanner}
-        <div className="glass-panel relative overflow-hidden rounded-2xl p-7 sm:p-9">
+        <div className="glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-8 lg:p-9">
           <div className="gold-hairline absolute inset-x-10 top-0 opacity-75" />
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7">
               <p className="font-mono text-xs font-semibold tracking-wider text-[#0B6B2B]">
                 {matchedDivision.code} · Integrated Program Center
               </p>
-              <h1 className="mt-2 font-serif text-3xl font-bold text-[#0C2D58] sm:text-4xl">{matchedDivision.name}</h1>
-              <p className="mt-3 text-base text-[#0C2D58]/85">{matchedDivision.description}</p>
+              <h1 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.5rem)] leading-tight font-bold text-[#0C2D58]">
+                {matchedDivision.name}
+              </h1>
+              <p className="mt-3 text-sm sm:text-base text-[#0C2D58]/85">{matchedDivision.description}</p>
               <p className="mt-4 border-t border-[#D4AF37]/25 pt-3 text-xs font-medium text-[#0B6B2B]">
                 Governance Safeguard: {matchedDivision.safeguardNote}
               </p>
             </div>
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#0C2D58]/5 shadow-md">
                 <ResilientPhoto
                   src={divVisual.src}
@@ -1092,7 +1096,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
                 onChange={(e) => setPrayerForm({ ...prayerForm, content: e.target.value })}
                 className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
               />
-              <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+              <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
                 Submit Confidential Request
               </button>
             </form>
@@ -1168,7 +1172,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               />
               <span>I consent to confidential processing of this request under RA 10173 (Data Privacy Act of 2012).</span>
             </label>
-            <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+            <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
               Submit Confidential Application
             </button>
           </form>
@@ -1380,7 +1384,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           subtitle="Serve with Grace of the Holy Garden Community across outreach, education, worship, wellness, media, and sustainability."
           image={VISUAL_ASSETS.communityOutreach}
         />
-        <form onSubmit={submitVolunteer} className="glass-panel rounded-2xl p-8 space-y-4">
+        <form onSubmit={submitVolunteer} className="glass-panel rounded-2xl p-5 sm:p-8 space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               type="text"
@@ -1442,7 +1446,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             />
             <span>I consent to GOTHG storing my volunteer profile in accordance with RA 10173.</span>
           </label>
-          <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+          <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
             Complete Volunteer Registration
           </button>
         </form>
@@ -1468,7 +1472,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
+          <div className="min-w-0 space-y-4 lg:col-span-5">
             <h2 className="font-serif text-2xl font-semibold text-[#0C2D58]">Active Stewardship Campaigns</h2>
             {campaigns.length === 0 ? (
               <div className="glass-panel rounded-2xl p-6 text-sm text-[#0C2D58]/70">
@@ -1490,7 +1494,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             )}
           </div>
 
-          <form onSubmit={submitDonation} className="glass-panel rounded-2xl p-8 space-y-4 lg:col-span-7">
+          <form onSubmit={submitDonation} className="glass-panel min-w-0 rounded-2xl p-5 sm:p-8 space-y-4 lg:col-span-7">
             <h2 className="font-serif text-2xl font-semibold text-[#0B6B2B]">Record Donation / Bank Reference</h2>
             <p className="text-xs text-[#0C2D58]/75">
               For security, card numbers are never collected or stored on this platform. Enter your bank transfer or pledge reference for official Finance Officer verification and receipt issuance.
@@ -1561,7 +1565,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               />
               <span>Designate as a Restricted Donation for the selected campaign/category.</span>
             </label>
-            <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+            <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
               Submit Reference for Verification
             </button>
           </form>
@@ -1584,27 +1588,27 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           image={VISUAL_ASSETS.sustainableSolar}
         />
 
-        <div className="glass-panel grid grid-cols-2 gap-4 rounded-2xl p-6 sm:grid-cols-4">
-          <div>
+        <div className="glass-panel grid grid-cols-1 gap-4 rounded-2xl p-5 min-[380px]:grid-cols-2 sm:grid-cols-4 sm:p-6">
+          <div className="min-w-0">
             <p className="text-xs text-[#0C2D58]/65">Potential Identified</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-[#0C2D58] tabular-nums">₱{Number(fSum.potential_php).toLocaleString()}</p>
+            <p className="mt-1 break-words font-mono text-lg font-semibold text-[#0C2D58] tabular-nums sm:text-xl">₱{Number(fSum.potential_php).toLocaleString()}</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs text-[#0C2D58]/65">Submitted / Under Review</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-[#B08D22] tabular-nums">₱{Number(fSum.submitted_php).toLocaleString()}</p>
+            <p className="mt-1 break-words font-mono text-lg font-semibold text-[#B08D22] tabular-nums sm:text-xl">₱{Number(fSum.submitted_php).toLocaleString()}</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs text-[#0C2D58]/65">Approved Funding</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-[#0B6B2B] tabular-nums">₱{Number(fSum.approved_php).toLocaleString()}</p>
+            <p className="mt-1 break-words font-mono text-lg font-semibold text-[#0B6B2B] tabular-nums sm:text-xl">₱{Number(fSum.approved_php).toLocaleString()}</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs text-[#0C2D58]/65">Verified Funds Received</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-[#0B6B2B] tabular-nums">₱{Number(fSum.received_php).toLocaleString()}</p>
+            <p className="mt-1 break-words font-mono text-lg font-semibold text-[#0B6B2B] tabular-nums sm:text-xl">₱{Number(fSum.received_php).toLocaleString()}</p>
           </div>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="glass-panel rounded-2xl p-6">
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+          <div className="glass-panel min-w-0 rounded-2xl p-5 sm:p-6">
             <h2 className="font-serif text-xl font-semibold text-[#0C2D58]">Tracked Funding Opportunities</h2>
             <div className="mt-4 space-y-3">
               {fundingData.opportunities.length === 0 ? (
@@ -1621,7 +1625,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             </div>
           </div>
 
-          <div className="glass-panel rounded-2xl p-6">
+          <div className="glass-panel min-w-0 rounded-2xl p-5 sm:p-6">
             <h2 className="font-serif text-xl font-semibold text-[#0C2D58]">Active Partner Organizations</h2>
             <div className="mt-4 space-y-3">
               {partnerships.length === 0 ? (
@@ -1646,30 +1650,30 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
   // ============================================================
   if (path === '/impact') {
     return (
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-7 sm:p-9">
-          <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#0B6B2B]">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 sm:p-8 lg:p-9">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#0B6B2B]">
               {ORG_INFO.legalName} · Reg. No. {ORG_INFO.regNumber}
             </p>
-            <h1 className="mt-2 font-serif text-4xl font-bold text-[#0C2D58]">Community Impact Report</h1>
+            <h1 className="mt-2 font-serif text-[clamp(1.75rem,5.5vw,2.5rem)] font-bold text-[#0C2D58]">Community Impact Report</h1>
             <p className="mt-1 text-sm text-[#0C2D58]/75">
               DBA: {ORG_INFO.operatingName} · Verified database records with zero fabricated estimates.
             </p>
-            <p className="mt-1 text-xs text-[#0C2D58]/65">
+            <p className="mt-1 break-words text-xs text-[#0C2D58]/65">
               Contact Person: {ORG_INFO.contactPerson} · {ORG_INFO.officeAddress} · {ORG_INFO.mobilePhone} · {ORG_INFO.email}
             </p>
           </div>
           <button
             type="button"
             onClick={() => window.print()}
-            className="rounded-xl border border-[#0C2D58]/25 bg-white px-4 py-2 text-xs font-semibold text-[#0C2D58] hover:border-[#D4AF37] no-print"
+            className="min-h-10 rounded-xl border border-[#0C2D58]/25 bg-white px-4 py-2 text-xs font-semibold text-[#0C2D58] hover:border-[#D4AF37] no-print"
           >
             Print / Save PDF
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {[
             { label: 'Active Members', value: metrics.registeredMembers },
             { label: 'Active Volunteers', value: metrics.activeVolunteers },
@@ -1680,9 +1684,9 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             { label: 'Active Partnerships', value: metrics.activePartnerships },
             { label: 'Verified Donations (PHP)', value: `₱${Number(metrics.verifiedDonationsPhp).toLocaleString()}` },
           ].map((item) => (
-            <div key={item.label} className="glass-panel rounded-2xl p-5">
+            <div key={item.label} className="glass-panel min-w-0 rounded-2xl p-4 sm:p-5">
               <p className="text-xs text-[#0C2D58]/70">{item.label}</p>
-              <p className="mt-2 font-mono text-2xl font-semibold text-[#0B6B2B] tabular-nums">{item.value}</p>
+              <p className="mt-2 break-words font-mono text-lg font-semibold text-[#0B6B2B] tabular-nums sm:text-2xl">{item.value}</p>
             </div>
           ))}
         </div>
@@ -1701,14 +1705,14 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
 
     return (
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="glass-navy relative overflow-hidden rounded-3xl p-7 text-[#F9F5E6] sm:p-10">
+        <div className="glass-navy relative overflow-hidden rounded-3xl p-5 text-[#F9F5E6] sm:p-8 lg:p-10">
           <div className="gold-hairline absolute inset-x-10 top-0 opacity-80" />
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7">
               <p className="font-mono text-xs font-semibold tracking-widest uppercase text-[#D4AF37]">
                 {ORG_INFO.legalName} · Reg. No. {ORG_INFO.regNumber}
               </p>
-              <h1 className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
+              <h1 className="mt-2 font-serif text-[clamp(1.7rem,5.5vw,2.5rem)] leading-tight font-bold text-white">
                 {ORG_INFO.aiInitiativeName}
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-[#F9F5E6]/85 sm:text-base">
@@ -1716,25 +1720,25 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
                 {ORG_INFO.operatingName}) supporting our six community development divisions under mandatory human oversight
                 and Philippine RA 10173 data privacy protections.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => (user ? onNavigate('/portal') : onOpenAuth())}
-                  className="btn-gold-glow inline-flex items-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#074C1E]"
+                  className="btn-gold-glow inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#074C1E]"
                 >
-                  <Bot className="h-4 w-4 text-[#D4AF37]" />
-                  {user ? 'Open AI Orchestrator Console' : 'Sign In to Invoke Authorized Agents'}
+                  <Bot className="h-4 w-4 shrink-0 text-[#D4AF37]" />
+                  <span>{user ? 'Open AI Orchestrator Console' : 'Sign In to Invoke Authorized Agents'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/privacy')}
-                  className="rounded-xl border border-[#D4AF37]/45 bg-white/10 px-4 py-2.5 text-xs font-semibold text-[#F9F5E6] hover:bg-white/20"
+                  className="w-full sm:w-auto min-h-11 rounded-xl border border-[#D4AF37]/45 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-[#F9F5E6] hover:bg-white/20"
                 >
                   RA 10173 AI Privacy Safeguards
                 </button>
               </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
+            <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:col-span-5">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#0C2D58]/40">
                 <ResilientPhoto
                   src={VISUAL_ASSETS.educationAcademy.src}
@@ -1870,7 +1874,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
         </section>
 
         {/* OpenAI & Technology Partnership Alignment Workspace */}
-        <section className="glass-panel rounded-2xl p-7 sm:p-8 space-y-5">
+        <section className="glass-panel rounded-2xl p-5 sm:p-8 space-y-5">
           <div className="border-b border-[#D4AF37]/30 pb-4">
             <p className="text-xs font-semibold tracking-widest uppercase text-[#B08D22]">
               Part 11 · Prospective Partnership Preparation Workspace
@@ -1978,7 +1982,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           </a>
         </div>
 
-        <form onSubmit={submitContact} className="glass-panel rounded-2xl p-8 space-y-4">
+        <form onSubmit={submitContact} className="glass-panel rounded-2xl p-5 sm:p-8 space-y-4">
           <h2 className="font-serif text-2xl font-semibold text-[#0C2D58]">Send a Direct Message</h2>
           <p className="text-xs text-[#0C2D58]/75">
             Inquiries submitted here are recorded for {ORG_INFO.legalName} · Attn: {ORG_INFO.contactPerson} ({ORG_INFO.email}).
@@ -1990,7 +1994,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               placeholder="Full Name"
               value={contactForm.fullName}
               onChange={(e) => setContactForm({ ...contactForm, fullName: e.target.value })}
-              className="rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
             />
             <input
               type="email"
@@ -1998,7 +2002,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               placeholder="Email Address"
               value={contactForm.email}
               onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-              className="rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
             />
           </div>
           <input
@@ -2017,7 +2021,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
             className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
           />
-          <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+          <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
             Send Message
           </button>
         </form>
@@ -2036,7 +2040,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           eyebrow="Philippine Data Privacy Act of 2012 (RA 10173)"
           title="Privacy Notice & Data Subject Rights"
         />
-        <div className="glass-panel rounded-2xl p-8 space-y-4 text-sm leading-relaxed text-[#0C2D58]/85">
+        <div className="glass-panel rounded-2xl p-5 sm:p-8 space-y-4 text-sm leading-relaxed text-[#0C2D58]/85">
           <p>
             <strong>{ORG_INFO.legalName}</strong> (operating as {ORG_INFO.operatingName}) processes personal information strictly for legitimate ministry, community outreach, educational, social service, and stewardship purposes in compliance with Republic Act No. 10173 and National Privacy Commission issuances.
           </p>
@@ -2048,9 +2052,9 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
           </p>
         </div>
 
-        <form onSubmit={submitDsr} className="glass-panel rounded-2xl p-8 space-y-4">
+        <form onSubmit={submitDsr} className="glass-panel rounded-2xl p-5 sm:p-8 space-y-4">
           <div className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-[#0B6B2B]" />
+            <Shield className="h-5 w-5 shrink-0 text-[#0B6B2B]" />
             <h2 className="font-serif text-xl font-semibold text-[#0C2D58]">Submit a Data Subject Request (RA 10173)</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -2060,7 +2064,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               placeholder="Full Name"
               value={dsrForm.requesterName}
               onChange={(e) => setDsrForm({ ...dsrForm, requesterName: e.target.value })}
-              className="rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
             />
             <input
               type="email"
@@ -2068,7 +2072,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
               placeholder="Email Address"
               value={dsrForm.requesterEmail}
               onChange={(e) => setDsrForm({ ...dsrForm, requesterEmail: e.target.value })}
-              className="rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
             />
           </div>
           <select
@@ -2089,7 +2093,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
             onChange={(e) => setDsrForm({ ...dsrForm, details: e.target.value })}
             className="w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
           />
-          <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+          <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
             Submit RA 10173 Request
           </button>
         </form>
@@ -2103,7 +2107,7 @@ export function PublicPages({ path, onNavigate, user, onOpenAuth }: PublicPagesP
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
       <PageHeaderBanner eyebrow="Governance & Usage Policy" title="Terms and Conditions" />
-      <div className="glass-panel rounded-2xl p-8 space-y-4 text-sm leading-relaxed text-[#0C2D58]/85">
+      <div className="glass-panel rounded-2xl p-5 sm:p-8 space-y-4 text-sm leading-relaxed text-[#0C2D58]/85">
         <p>
           By accessing the digital ecosystem of <strong>{ORG_INFO.legalName}</strong> (DBA: {ORG_INFO.operatingName}, Reg. No. {ORG_INFO.regNumber}), you agree to uphold integrity, respect community confidentiality, and use portal services solely for authorized ministry, educational, volunteer, and stewardship activities.
         </p>

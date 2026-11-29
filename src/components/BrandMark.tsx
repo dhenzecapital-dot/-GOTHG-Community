@@ -47,46 +47,48 @@ export function EmblemImage({
 
 export function SanctuaryGardenIllustration() {
   return (
-    <div className="glass-panel relative flex h-full min-h-[400px] w-full flex-col justify-between overflow-hidden rounded-3xl p-4 sm:p-5">
-      <div className="gold-hairline absolute inset-x-8 top-0 opacity-75" />
+    <div className="glass-panel relative flex h-full min-h-[280px] w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-3.5 sm:min-h-[360px] sm:rounded-3xl sm:p-5 lg:min-h-[400px]">
+      <div className="gold-hairline absolute inset-x-6 top-0 opacity-75 sm:inset-x-8" />
 
       {/* Photorealistic Sanctuary Hero Framing */}
-      <div className="relative flex-1 overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#0C2D58]">
+      <div className="relative flex-1 overflow-hidden rounded-xl border border-[#D4AF37]/30 bg-[#0C2D58] sm:rounded-2xl">
         <ResilientPhoto
           src={VISUAL_ASSETS.heroSanctuary.src}
           alt={VISUAL_ASSETS.heroSanctuary.alt}
           fallbackTitle={ORG_INFO.operatingName}
           priority
-          className="h-full min-h-[270px] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+          className="h-full min-h-[210px] w-full object-cover transition-transform duration-700 hover:scale-[1.02] sm:min-h-[260px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C2D58]/88 via-[#0C2D58]/22 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C2D58]/90 via-[#0C2D58]/25 to-transparent"
         />
 
-        <div className="absolute inset-x-0 bottom-0 p-5 text-[#F9F5E6]">
+        <div className="absolute inset-x-0 bottom-0 p-4 text-[#F9F5E6] sm:p-5">
           <p className="text-[11px] font-semibold tracking-wider uppercase text-[#D4AF37]">
             {ORG_INFO.platformName}
           </p>
-          <p className="mt-1 font-serif text-lg font-semibold text-white">
+          <p className="mt-1 font-serif text-base font-semibold text-white sm:text-lg">
             {ORG_INFO.purposeStatement}
           </p>
-          <p className="mt-1 text-xs text-[#F9F5E6]/85">
+          <p className="mt-1 text-xs leading-snug text-[#F9F5E6]/85">
             Faith &amp; Worship Sanctuary · Six Integrated Divisions · {ORG_INFO.aiInitiativeName}
           </p>
         </div>
       </div>
 
       {/* Institutional Seal Footer */}
-      <div className="relative z-10 mt-4 flex items-center justify-between gap-4 border-t border-[#D4AF37]/25 px-1 pt-3.5">
-        <div className="flex items-center gap-3">
-          <EmblemImage sizeClass="h-11 w-11" />
-          <div>
-            <p className="font-serif text-sm font-semibold text-[#0B6B2B]">{ORG_INFO.legalName}</p>
-            <p className="text-xs text-[#0C2D58]/75">DBA: {ORG_INFO.operatingName} · CN201503453</p>
+      <div className="relative z-10 mt-3.5 flex items-center justify-between gap-3 border-t border-[#D4AF37]/25 px-1 pt-3 sm:mt-4 sm:gap-4 sm:pt-3.5">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <EmblemImage sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
+          <div className="min-w-0">
+            <p className="font-serif text-xs font-semibold text-[#0B6B2B] sm:text-sm">{ORG_INFO.legalName}</p>
+            <p className="text-[11px] leading-snug text-[#0C2D58]/75 sm:text-xs">
+              DBA: {ORG_INFO.operatingName} · CN201503453
+            </p>
           </div>
         </div>
-        <span className="hidden sm:inline text-xs font-semibold text-[#B08D22] whitespace-nowrap">
+        <span className="hidden sm:inline shrink-0 text-xs font-semibold text-[#B08D22] whitespace-nowrap">
           6 Integrated Divisions
         </span>
       </div>

@@ -143,30 +143,30 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Luxury Navy/Garden Green Member Header Card */}
-      <div className="glass-navy relative overflow-hidden rounded-3xl p-6 sm:p-8 text-[#F9F5E6]">
+      <div className="glass-navy relative overflow-hidden rounded-3xl p-5 sm:p-8 text-[#F9F5E6]">
         <div className="gold-hairline absolute inset-x-10 top-0 opacity-80" />
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <EmblemImage sizeClass="h-14 w-14" variant="darkSurface" />
-            <div>
-              <p className="font-mono text-xs font-semibold tracking-wider text-[#D4AF37]">
+        <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3.5 sm:items-center sm:gap-4">
+            <EmblemImage sizeClass="h-11 w-11 sm:h-14 sm:w-14 shrink-0" variant="darkSurface" />
+            <div className="min-w-0">
+              <p className="break-words font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-[#D4AF37]">
                 {ORG_INFO.legalName} · {ORG_INFO.platformName} · {dashboard?.membership?.member_code || 'Community Account'}
               </p>
-              <h1 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+              <h1 className="mt-1 break-words font-serif text-[clamp(1.45rem,5vw,1.9rem)] font-bold text-white">
                 Welcome, {user.fullName}
               </h1>
-              <p className="mt-1 text-xs text-[#F9F5E6]/80">
+              <p className="mt-1 break-words text-xs text-[#F9F5E6]/80">
                 {ORG_INFO.purposeStatement} · Roles: {user.roles.join(' · ')} · {user.emailVerified ? 'Email Verified' : 'Email Unverified'}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             {canAccessAdmin && (
               <button
                 type="button"
                 onClick={onSwitchToAdmin}
-                className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#074C1E]"
+                className="btn-gold-glow w-full sm:w-auto rounded-xl bg-[#0B6B2B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#074C1E]"
               >
                 Open Administration Portal
               </button>
@@ -174,7 +174,7 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/45 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-[#D4AF37]/45 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out
@@ -196,7 +196,7 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
             key={tab.key}
             type="button"
             onClick={() => setSection(tab.key as any)}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
+            className={`rounded-xl px-3 py-2 text-xs font-semibold transition-all sm:px-4 ${
               section === tab.key
                 ? 'bg-[#0B6B2B] text-white ring-1 ring-[#D4AF37]/70 shadow-sm'
                 : 'border border-[#0C2D58]/15 bg-white/85 text-[#0C2D58] hover:border-[#D4AF37]'
@@ -270,8 +270,8 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
                 <p className="py-4 text-sm text-[#0C2D58]/70">No notifications yet.</p>
               ) : (
                 dashboard.notifications.map((n: any) => (
-                  <div key={n.id} className="flex items-center justify-between gap-4 py-3.5">
-                    <div>
+                  <div key={n.id} className="flex flex-col items-start justify-between gap-3 py-3.5 sm:flex-row sm:items-center">
+                    <div className="min-w-0">
                       <p className="text-sm font-medium text-[#0C2D58]">{n.title}</p>
                       <p className="text-xs text-[#0C2D58]/75">{n.message}</p>
                       <p className="mt-1 font-mono text-[11px] text-[#0C2D58]/50">
@@ -285,7 +285,7 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
                           await apiFetch(`/api/member/notifications/${n.id}/read`, { method: 'POST' });
                           loadMemberData();
                         }}
-                        className="shrink-0 rounded-lg border border-[#0B6B2B]/35 bg-white px-3 py-1 text-xs font-medium text-[#0B6B2B] hover:bg-[#0B6B2B]/5"
+                        className="shrink-0 rounded-lg border border-[#0B6B2B]/35 bg-white px-3 py-1.5 text-xs font-medium text-[#0B6B2B] hover:bg-[#0B6B2B]/5"
                       >
                         Mark Read
                       </button>
@@ -414,7 +414,7 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
               className="mt-1 w-full rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3.5 py-2.5 text-sm"
             />
           </div>
-          <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
+          <button type="submit" className="btn-gold-glow w-full sm:w-auto min-h-11 rounded-xl bg-[#0B6B2B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#074C1E]">
             Save Profile
           </button>
         </form>
@@ -554,7 +554,7 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
 
       {section === 'security' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <div className="glass-panel rounded-2xl p-6 space-y-5">
+          <div className="glass-panel min-w-0 rounded-2xl p-5 sm:p-6 space-y-5">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-[#0B6B2B]" />
               <h2 className="font-serif text-xl font-semibold text-[#0C2D58]">Account Security</h2>
@@ -563,16 +563,16 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
             {!user.emailVerified ? (
               <form onSubmit={handleVerifyEmail} className="space-y-2 border-t border-[#D4AF37]/25 pt-4">
                 <p className="text-xs font-medium text-[#0C2D58]">Verify Email Address</p>
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     type="text"
                     required
                     placeholder="Enter verification code"
                     value={verifyTokenInput}
                     onChange={(e) => setVerifyTokenInput(e.target.value)}
-                    className="flex-1 rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3 py-2 text-sm"
+                    className="w-full min-w-0 flex-1 rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3 py-2 text-sm"
                   />
-                  <button type="submit" className="btn-gold-glow rounded-xl bg-[#0B6B2B] px-4 py-2 text-xs font-semibold text-white">
+                  <button type="submit" className="btn-gold-glow w-full sm:w-auto shrink-0 rounded-xl bg-[#0B6B2B] px-4 py-2 text-xs font-semibold text-white">
                     Verify
                   </button>
                 </div>
@@ -590,18 +590,18 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
                 Multi-Factor Authentication: {user.mfaEnabled ? 'Enabled' : 'Disabled'}
               </p>
               {!user.mfaEnabled ? (
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     type="password"
                     placeholder="Set 6+ char MFA code"
                     value={mfaPin}
                     onChange={(e) => setMfaPin(e.target.value)}
-                    className="flex-1 rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3 py-2 text-sm"
+                    className="w-full min-w-0 flex-1 rounded-xl border border-[#0C2D58]/20 bg-white/90 px-3 py-2 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => handleToggleMfa(true)}
-                    className="rounded-xl bg-[#0C2D58] px-4 py-2 text-xs font-semibold text-white"
+                    className="w-full sm:w-auto shrink-0 rounded-xl bg-[#0C2D58] px-4 py-2 text-xs font-semibold text-white"
                   >
                     Enable MFA
                   </button>
@@ -618,16 +618,16 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
             </div>
           </div>
 
-          <div className="glass-panel rounded-2xl p-6">
+          <div className="glass-panel min-w-0 rounded-2xl p-5 sm:p-6">
             <h2 className="font-serif text-xl font-semibold text-[#0C2D58]">Active &amp; Recent Sessions</h2>
             <div className="mt-4 divide-y divide-[#0C2D58]/10">
               {sessions.map((s) => (
-                <div key={s.id} className="flex items-center justify-between gap-4 py-3 text-xs">
-                  <div>
+                <div key={s.id} className="flex flex-col items-start justify-between gap-2.5 py-3 text-xs sm:flex-row sm:items-center">
+                  <div className="min-w-0">
                     <p className="font-medium text-[#0C2D58]">
                       Session #{s.id} {s.id === currentSessionId ? '(Current)' : ''}
                     </p>
-                    <p className="text-[#0C2D58]/60">{s.user_agent?.slice(0, 60) || 'Browser Session'}</p>
+                    <p className="break-words text-[#0C2D58]/60">{s.user_agent?.slice(0, 60) || 'Browser Session'}</p>
                     <p className="text-[#0C2D58]/50">Created {s.created_at}</p>
                   </div>
                   {s.revoked_at ? (
@@ -636,7 +636,7 @@ export function MemberPortal({ user, onRefreshUser, onLoggedOut, onSwitchToAdmin
                     <button
                       type="button"
                       onClick={() => handleRevokeSession(s.id)}
-                      className="rounded-lg border border-[#0C2D58]/20 px-2.5 py-1 font-medium text-[#0C2D58] hover:bg-red-50 hover:text-red-700"
+                      className="shrink-0 rounded-lg border border-[#0C2D58]/20 px-2.5 py-1.5 font-medium text-[#0C2D58] hover:bg-red-50 hover:text-red-700"
                     >
                       Revoke
                     </button>

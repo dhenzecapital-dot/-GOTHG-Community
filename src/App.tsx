@@ -112,7 +112,7 @@ export default function App() {
     (user!.roles.includes('super_administrator') || user!.permissions.includes('admin.portal.view'));
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9F5E6] text-[#0C2D58]">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#F9F5E6] text-[#0C2D58]">
       <TopBar
         currentPath={path}
         onNavigate={navigate}
@@ -120,7 +120,7 @@ export default function App() {
         onOpenAuth={() => setAuthModalOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1">
         {isPortalRoute ? (
           user ? (
             portalMode === 'admin' && canAdmin ? (

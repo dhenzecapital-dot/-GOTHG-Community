@@ -283,27 +283,27 @@ export function AdminPortal({ user, onSwitchToMember }: AdminPortalProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#0C2D58]/10 pb-5">
-        <div>
-          <p className="text-xs font-semibold tracking-wider text-[#0B6B2B]">
+        <div className="min-w-0">
+          <p className="break-words text-xs font-semibold tracking-wider text-[#0B6B2B]">
             {ORG_INFO.legalName} · Reg. No. {ORG_INFO.regNumber} · {ORG_INFO.platformName} ({user.roles.join(', ')})
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-[#0C2D58]">
+          <h1 className="mt-1 font-serif text-[clamp(1.5rem,5vw,2rem)] leading-tight font-bold text-[#0C2D58]">
             Organizational Operations &amp; Governance
           </h1>
         </div>
         <button
           type="button"
           onClick={onSwitchToMember}
-          className="rounded-lg border border-[#0C2D58]/20 bg-white px-4 py-2 text-xs font-semibold text-[#0C2D58] hover:bg-[#0C2D58]/5"
+          className="w-full sm:w-auto rounded-lg border border-[#0C2D58]/20 bg-white px-4 py-2 text-xs font-semibold text-[#0C2D58] hover:bg-[#0C2D58]/5"
         >
           Switch to Member Portal
         </button>
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-12">
+      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Sidebar */}
-        <aside className="lg:col-span-3">
-          <nav className="space-y-1 rounded-xl border border-[#0C2D58]/12 bg-white p-2">
+        <aside className="min-w-0 lg:col-span-3">
+          <nav className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#0C2D58]/12 bg-white p-2 sm:grid-cols-3 lg:grid-cols-1 lg:gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -312,7 +312,7 @@ export function AdminPortal({ user, onSwitchToMember }: AdminPortalProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-semibold transition-colors ${
+                  className={`flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-xs font-semibold transition-colors lg:gap-2.5 lg:px-3 ${
                     active ? 'bg-[#0B6B2B] text-white' : 'text-[#0C2D58] hover:bg-[#F9F5E6]'
                   }`}
                 >
@@ -325,7 +325,7 @@ export function AdminPortal({ user, onSwitchToMember }: AdminPortalProps) {
         </aside>
 
         {/* Main Panel */}
-        <div className="space-y-6 lg:col-span-9">
+        <div className="min-w-0 space-y-6 lg:col-span-9">
           {alert && (
             <div
               className={`rounded-lg border px-4 py-3 text-sm ${
@@ -341,7 +341,7 @@ export function AdminPortal({ user, onSwitchToMember }: AdminPortalProps) {
           {/* OVERVIEW */}
           {tab === 'overview' && (
             <div className="space-y-6">
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
                 {[
                   { label: 'Total Members', value: m.totalMembers ?? 0 },
                   { label: 'Active Volunteers', value: m.activeVolunteers ?? 0 },
@@ -356,9 +356,9 @@ export function AdminPortal({ user, onSwitchToMember }: AdminPortalProps) {
                   { label: 'Partnerships', value: m.partnershipRecords ?? 0 },
                   { label: 'AI Executions (Pending)', value: `${m.aiExecutions ?? 0} (${m.pendingAiApprovals ?? 0})` },
                 ].map((kpi) => (
-                  <div key={kpi.label} className="rounded-xl border border-[#0C2D58]/12 bg-white p-4">
+                  <div key={kpi.label} className="min-w-0 rounded-xl border border-[#0C2D58]/12 bg-white p-3.5 sm:p-4">
                     <p className="text-xs text-[#0C2D58]/70">{kpi.label}</p>
-                    <p className="mt-1 font-mono text-xl font-semibold text-[#0C2D58] tabular-nums">{kpi.value}</p>
+                    <p className="mt-1 break-words font-mono text-lg font-semibold text-[#0C2D58] tabular-nums sm:text-xl">{kpi.value}</p>
                   </div>
                 ))}
               </div>
