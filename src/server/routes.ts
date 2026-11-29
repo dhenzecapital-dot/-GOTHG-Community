@@ -813,6 +813,147 @@ apiRouter.get('/public/announcements', (_req, res) => {
   res.json({ announcements: rows, mediaAssets: media });
 });
 
+const ALLOWED_GALLERY_CATEGORIES = new Set([
+  'community-outreach',
+  'livelihood-production',
+  'training-education',
+  'cooperative-activities',
+  'community-gatherings',
+]);
+
+const GALLERY_MIME_EXT: Record<string, string> = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+};
+
+function hasValidImageSignature(buf: Buffer, mimeType: string): boolean {
+  if (buf.length < 12) return false;
+  if (mimeType === 'image/jpeg') {
+    return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (mimeType === 'image/png') {
+    return (
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47
+    );
+  }
+  if (mimeType === 'image/webp') {
+    return (
+      buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      buf.subarray(8, 12).toString('ascii') === 'WEBP'
+    );
+  }
+  return false;
+}
+
+apiRouter.get('/public/gallery', (_req, res) => {
+  const rows = toPlainList(
+    db
+      .prepare(`
+        SELECT id, slug, title, caption, alt_text, category, year, location, relative_src, created_at
+        FROM community_gallery_photos
+        ORDER BY id DESC
+      `)
+      .all(),
+  );
+  const photos = rows.map((row: any) => ({
+    id: row.slug,
+    dbId: row.id,
+    src: row.relative_src,
+    title: row.title,
+    caption: row.caption,
+    alt: row.alt_text,
+    category: row.category,
+    year: row.year || undefined,
+    location: row.location || undefined,
+    sourceType: 'historical-original' as const,
+  }));
+  res.json({ photos });
+});
+
+apiRouter.post('/gallery/upload', requirePermission('admin.portal.view'), (req: AuthRequest, res) => {
+  try {
+    const title = String(req.body?.title || '').trim();
+    const caption = String(req.body?.caption || '').trim();
+    const altText = String(req.body?.alt || caption).trim();
+    const category = String(req.body?.category || '').trim();
+    const year = req.body?.year ? String(req.body.year).trim().slice(0, 32) : null;
+    const location = req.body?.location ? String(req.body.location).trim().slice(0, 120) : null;
+    const mimeType = String(req.body?.mimeType || '').trim().toLowerCase();
+    const base64Data = String(req.body?.base64Data || '');
+
+    if (!title || !caption) {
+      return res.status(400).json({ error: 'Title and factual caption are required.' });
+    }
+    if (!ALLOWED_GALLERY_CATEGORIES.has(category)) {
+      return res.status(400).json({ error: 'Invalid gallery category.' });
+    }
+    const ext = GALLERY_MIME_EXT[mimeType];
+    if (!ext) {
+      return res.status(400).json({ error: 'Only original JPEG, PNG, or WebP photographs are supported.' });
+    }
+
+    const buffer = Buffer.from(base64Data, 'base64');
+    if (buffer.length === 0 || buffer.length > 10 * 1024 * 1024) {
+      return res.status(400).json({ error: 'Photograph size must be between 1 byte and 10 MB.' });
+    }
+    if (!hasValidImageSignature(buffer, mimeType)) {
+      return res.status(400).json({ error: 'Uploaded file does not match a valid JPEG, PNG, or WebP image.' });
+    }
+
+    const checksum = crypto.createHash('sha256').update(buffer).digest('hex');
+    const safeSlug = `photo-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+    const targetDir = path.resolve(process.cwd(), 'public', 'gallery', category);
+    fs.mkdirSync(targetDir, { recursive: true });
+    const fileName = `${safeSlug}${ext}`;
+    const targetFile = path.join(targetDir, fileName);
+    fs.writeFileSync(targetFile, buffer);
+
+    const relativeSrc = `gallery/${category}/${fileName}`;
+    const info = db
+      .prepare(`
+        INSERT INTO community_gallery_photos
+          (slug, title, caption, alt_text, category, year, location, relative_src, mime_type, size_bytes, checksum_sha256, uploaded_by)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `)
+      .run(
+        safeSlug,
+        title.slice(0, 160),
+        caption.slice(0, 600),
+        altText.slice(0, 300),
+        category,
+        year,
+        location,
+        relativeSrc,
+        mimeType,
+        buffer.length,
+        checksum,
+        req.authUser?.id ?? null,
+      );
+
+    logAuditEvent({
+      actorUserId: req.authUser?.id,
+      actorEmail: req.authUser?.email,
+      action: 'gallery.photo.uploaded',
+      targetType: 'community_gallery_photo',
+      targetId: String(info.lastInsertRowid),
+      evidence: { category, relativeSrc, checksum },
+    });
+
+    res.status(201).json({
+      id: safeSlug,
+      src: relativeSrc,
+      title,
+      category,
+    });
+  } catch (err: any) {
+    res.status(400).json({ error: err?.message || 'Failed to save original photograph.' });
+  }
+});
+
 apiRouter.get('/public/ministries', (_req, res) => {
   const rows = toPlainList(db.prepare('SELECT * FROM ministries ORDER BY id ASC').all());
   res.json({ ministries: rows });

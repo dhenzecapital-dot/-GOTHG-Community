@@ -27,9 +27,15 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build production website
+        env:
+          VITE_BASE_PATH: /-GOTHG-Community/
         run: npm run build
       - name: Add SPA fallback for direct routes and refreshes
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          mkdir -p dist/gallery dist/community-gallery
+          cp dist/index.html dist/gallery/index.html
+          cp dist/index.html dist/community-gallery/index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload built site

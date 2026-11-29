@@ -32,6 +32,10 @@ async function startServer(): Promise<void> {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
+    const publicGalleryDir = path.resolve(process.cwd(), 'public/gallery');
+    if (fs.existsSync(publicGalleryDir)) {
+      app.use('/gallery', express.static(publicGalleryDir));
+    }
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       const indexFile = path.join(distDir, 'index.html');

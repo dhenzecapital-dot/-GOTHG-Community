@@ -10,15 +10,24 @@ import { AdminPortal } from './pages/AdminPortal';
 // GitHub Pages hosts this project under /-GOTHG-Community/. Keep app routes
 // relative to the app while adding the deployment prefix only to browser URLs.
 const APP_BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const normalizeAppPath = (rawPath: string) => {
+  const withoutTrailing = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+  return withoutTrailing || '/';
+};
 const readAppPath = () => {
   const pathname = window.location.pathname || '/';
   if (APP_BASE && pathname.startsWith(`${APP_BASE}/`)) {
-    return pathname.slice(APP_BASE.length) || '/';
+    return normalizeAppPath(pathname.slice(APP_BASE.length) || '/');
   }
   if (APP_BASE && pathname === APP_BASE) return '/';
-  return pathname;
+  return normalizeAppPath(pathname);
 };
-const toBrowserPath = (appPath: string) => `${APP_BASE}${appPath === '/' ? '/' : appPath}`;
+const toBrowserPath = (appPath: string) => {
+  const [cleanPath, search] = appPath.split('?');
+  const normalized = normalizeAppPath(cleanPath || '/');
+  const fullPath = `${APP_BASE}${normalized === '/' ? '/' : normalized}`;
+  return search ? `${fullPath}?${search}` : fullPath;
+};
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': `${ORG_INFO.operatingName} | ${ORG_INFO.platformName}`,
@@ -32,6 +41,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/media': `Media & Social Impact Center | ${ORG_INFO.legalName}`,
   '/sustainability': `Sustainable Development & Global Partnerships | ${ORG_INFO.legalName}`,
   '/sustainable-development': `Sustainable Development & Global Partnerships | ${ORG_INFO.legalName}`,
+  '/gallery': `Our Community in Action · Community Photo Gallery | ${ORG_INFO.legalName}`,
+  '/community-gallery': `Our Community in Action · Community Photo Gallery | ${ORG_INFO.legalName}`,
   '/ai-network': `${ORG_INFO.aiInitiativeName} | ${ORG_INFO.legalName}`,
   '/events': `Events & Activities | ${ORG_INFO.legalName}`,
   '/resources': `Community Resources | ${ORG_INFO.legalName}`,
@@ -75,9 +86,13 @@ export default function App() {
   }, [path]);
 
   const navigate = (nextPath: string) => {
-    if (nextPath !== path) {
-      window.history.pushState({}, '', toBrowserPath(nextPath));
-      setPath(nextPath);
+    const [rawCleanPath] = nextPath.split('?');
+    const normalizedNext = normalizeAppPath(rawCleanPath || '/');
+    const targetBrowserUrl = toBrowserPath(nextPath);
+    const currentBrowserUrl = `${window.location.pathname}${window.location.search}`;
+    if (targetBrowserUrl !== currentBrowserUrl) {
+      window.history.pushState({}, '', targetBrowserUrl);
+      setPath(normalizedNext);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };

@@ -34,6 +34,7 @@ export function TopBar({ currentPath, onNavigate, user, onOpenAuth }: TopBarProp
   const primaryNav = [
     { path: '/about', label: 'About' },
     { path: '/programs', label: 'Programs' },
+    { path: '/gallery', label: 'Community Gallery' },
     { path: '/ai-network', label: 'AI Network' },
     { path: '/events', label: 'Events' },
     { path: '/donate', label: 'Give' },
@@ -103,10 +104,12 @@ export function TopBar({ currentPath, onNavigate, user, onOpenAuth }: TopBarProp
           </span>
         </button>
 
-        {/* Zone 2: 5 single-line navigation links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7 text-sm font-medium text-[#0C2D58]/80">
+        {/* Zone 2: Single-line navigation links */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#0C2D58]/80">
           {primaryNav.map((item) => {
-            const active = currentPath === item.path;
+            const active =
+              currentPath === item.path ||
+              (item.path === '/gallery' && currentPath === '/community-gallery');
             return (
               <button
                 key={item.path}
@@ -152,7 +155,7 @@ export function TopBar({ currentPath, onNavigate, user, onOpenAuth }: TopBarProp
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D4AF37]/35 bg-white/80 text-[#0C2D58] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D4AF37]/35 bg-white/80 text-[#0C2D58] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -160,7 +163,7 @@ export function TopBar({ currentPath, onNavigate, user, onOpenAuth }: TopBarProp
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#D4AF37]/25 bg-[#FCFBF5]/95 px-4 py-4 backdrop-blur-lg md:hidden">
+        <div className="border-t border-[#D4AF37]/25 bg-[#FCFBF5]/95 px-4 py-4 backdrop-blur-lg lg:hidden">
           <div className="grid grid-cols-2 gap-2 text-sm">
             {[
               { path: '/', label: 'Home' },
@@ -173,6 +176,7 @@ export function TopBar({ currentPath, onNavigate, user, onOpenAuth }: TopBarProp
               { path: '/social-services', label: 'Social Services' },
               { path: '/media', label: 'Media' },
               { path: '/sustainability', label: 'Sustainability' },
+              { path: '/gallery', label: 'Community Gallery' },
               { path: '/ai-network', label: 'AI Innovation Network' },
               { path: '/events', label: 'Events' },
               { path: '/resources', label: 'Resources' },
@@ -286,6 +290,7 @@ export function Footer({ onNavigate }: { onNavigate: (path: string) => void }) {
               <li><button type="button" onClick={() => onNavigate('/about')} className="transition-colors hover:text-[#D4AF37]">Organizational Profile</button></li>
               <li><button type="button" onClick={() => onNavigate('/mission')} className="transition-colors hover:text-[#D4AF37]">Mission &amp; Vision</button></li>
               <li><button type="button" onClick={() => onNavigate('/programs')} className="transition-colors hover:text-[#D4AF37]">Six Program Divisions</button></li>
+              <li><button type="button" onClick={() => onNavigate('/gallery')} className="transition-colors hover:text-[#D4AF37]">Community Gallery</button></li>
               <li><button type="button" onClick={() => onNavigate('/ai-network')} className="transition-colors hover:text-[#D4AF37]">{ORG_INFO.aiInitiativeName}</button></li>
               <li><button type="button" onClick={() => onNavigate('/events')} className="transition-colors hover:text-[#D4AF37]">Events &amp; Activities</button></li>
               <li><button type="button" onClick={() => onNavigate('/resources')} className="transition-colors hover:text-[#D4AF37]">Community Resources</button></li>
