@@ -4,13 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(({command}) => {
-  // Use '/-GOTHG-Community/' for GitHub Pages builds, and '/' for local/Express root hosting.
-  const base =
-    process.env.VITE_BASE_PATH ||
-    (command === 'build' && process.env.GITHUB_ACTIONS === 'true'
-      ? '/-GOTHG-Community/'
-      : '/');
+export default defineConfig(() => {
+  // Serve assets from the root of the custom domain.
+  const base = '/';
 
   return {
     base,
